@@ -739,7 +739,7 @@ footer a { color: var(--stage-ink); }
         <div><b>Model failover chain</b><p>Throttled or unavailable models fall back in order, including global.anthropic.claude-sonnet-4-6.</p></div>
         <div><b>Cached CPSC fallback</b><p>A cached recall snapshot keeps the game running if the live feed is slow.</p></div>
         <div><b>Break it on purpose</b><p>Turn on the switches in Play to knock out the main model or the recall feed live. Tested: with both down, the round still returned RECALLED in under 6 seconds.</p></div>
-        <div><b>Built to scale</b><p>Lambda scales out per request, DynamoDB on demand needs no capacity planning, Bedrock cross-Region inference profiles (us. and global.) spread model load, and recall lookups are cached in memory for 10 minutes.</p></div>
+        <div><b>Built to scale</b><p>Lambda scales out per request, DynamoDB on demand needs no capacity planning, Bedrock cross-Region inference profiles (us. and global.) spread model load, and recall lookups are cached in memory for an hour.</p></div>
         <div><b>Careful wording</b><p>The verdict reads "No recall found in the CPSC record as of the date shown."</p></div>
       </div>
     </div>
