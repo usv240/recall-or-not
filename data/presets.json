@@ -6,7 +6,8 @@
     "label_text": "Anker PowerCore 10000 | Model: A1263 | 10000mAh 3.6V 36Wh | Input: 5V 2A",
     "image_url": "https://www.cpsc.gov/s3fs-public/A1263-1.jpg",
     "truth": "recalled",
-    "recall_url": "https://www.cpsc.gov/Recalls/2025/More-than-One-Million-Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations"
+    "recall_url": "https://www.cpsc.gov/Recalls/2025/More-than-One-Million-Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations",
+    "label_image": "/labels/anker-a1263.png"
   },
   {
     "id": "belkin-bpb002",
@@ -15,7 +16,8 @@
     "label_text": "Belkin BoostCharge Magnetic Wireless Power Bank 5K | Model: BPB002 | 5000mAh 3.87V 19.35Wh | SN: 35S",
     "image_url": "https://www.cpsc.gov/s3fs-public/belkin-01.jpg",
     "truth": "recalled",
-    "recall_url": "https://www.cpsc.gov/Recalls/2026/Belkin-Recalls-Portable-Power-Banks-and-Wireless-Charging-Stands-Due-to-Fire-and-Burn-Hazards"
+    "recall_url": "https://www.cpsc.gov/Recalls/2026/Belkin-Recalls-Portable-Power-Banks-and-Wireless-Charging-Stands-Due-to-Fire-and-Burn-Hazards",
+    "label_image": "/labels/belkin-bpb002.png"
   },
   {
     "id": "iniu-bi-b41",
@@ -24,7 +26,8 @@
     "label_text": "INIU Portable Charger 10000mAh | Model: BI-B41 | SN: 000G21 | 5V 3A 22.5W",
     "image_url": "https://www.cpsc.gov/s3fs-public/INIUPower.png",
     "truth": "recalled",
-    "recall_url": "https://www.cpsc.gov/Recalls/2026/INIU-Recalls-Power-Banks-Due-to-Fire-and-Burn-Hazards-Sold-on-Amazon"
+    "recall_url": "https://www.cpsc.gov/Recalls/2026/INIU-Recalls-Power-Banks-Due-to-Fire-and-Burn-Hazards-Sold-on-Amazon",
+    "label_image": "/labels/iniu-bi-b41.png"
   },
   {
     "id": "esr-2g520",
@@ -33,7 +36,8 @@
     "label_text": "ESR HaloLock Magnetic Wireless Power Bank | Model: 2G520 | 5000mAh 3.87V 19.35Wh",
     "image_url": "https://www.cpsc.gov/s3fs-public/HaloLock-1.jpg",
     "truth": "recalled",
-    "recall_url": "https://www.cpsc.gov/Recalls/2025/ESR-HaloLock-Wireless-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Distributed-by-Waymeet"
+    "recall_url": "https://www.cpsc.gov/Recalls/2025/ESR-HaloLock-Wireless-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Distributed-by-Waymeet",
+    "label_image": "/labels/esr-2g520.png"
   },
   {
     "id": "zhorange-148012a",
@@ -42,7 +46,8 @@
     "label_text": "ZHORANGE Portable Bassinet | Model No: 148012-A | Date of Manufacture: 2024.11",
     "image_url": "https://www.cpsc.gov/s3fs-public/ZHORANGE-1.png",
     "truth": "recalled",
-    "recall_url": "https://www.cpsc.gov/Recalls/2025/ZHORANGE-Portable-Bassinets-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard-Violation-of-Federal-Standard-for-Infant-Sleep-Products-Sold-on-Amazon-com-by-DFD-Trading"
+    "recall_url": "https://www.cpsc.gov/Recalls/2025/ZHORANGE-Portable-Bassinets-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard-Violation-of-Federal-Standard-for-Infant-Sleep-Products-Sold-on-Amazon-com-by-DFD-Trading",
+    "label_image": "/labels/zhorange-148012a.png"
   },
   {
     "id": "anker-a1289",
@@ -51,7 +56,8 @@
     "label_text": "Anker 737 Power Bank (PowerCore 24K) | Model: A1289 | 24000mAh 3.6V 86.4Wh",
     "image_url": "",
     "truth": "not_recalled",
-    "recall_url": ""
+    "recall_url": "",
+    "label_image": "/labels/anker-a1289.png"
   },
   {
     "id": "apple-a2305",
@@ -60,7 +66,8 @@
     "label_text": "Apple 20W USB-C Power Adapter | Model: A2305 | Input: 100-240V 0.5A 50-60Hz | Output: 5V 3A / 9V 2.22A",
     "image_url": "",
     "truth": "not_recalled",
-    "recall_url": ""
+    "recall_url": "",
+    "label_image": "/labels/apple-a2305.png"
   },
   {
     "id": "belkin-bpb011",
@@ -69,6 +76,7 @@
     "label_text": "Belkin BoostCharge USB-C Power Bank 10K | Model: BPB011 | 10000mAh 3.7V 37Wh",
     "image_url": "",
     "truth": "not_recalled",
-    "recall_url": ""
+    "recall_url": "",
+    "label_image": "/labels/belkin-bpb011.png"
   }
 ]

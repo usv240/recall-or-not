@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall or Not?</title>
+<meta name="description" content="A game show on Amazon Bedrock. Empty your pockets. Beat the AI. The federal record has the final word.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('ron-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<style>
+:root {
+  --bg: #F1F2EE;
+  --surface: #E3E6E0;
+  --surface-2: #D7DBD3;
+  --ink: #111318;
+  --muted: #474C55;
+  --stage: #0F1B2D;
+  --stage-2: #18283F;
+  --stage-ink: #F4F1E8;
+  --stage-muted: #B9C2CF;
+  --gold: #F2B705;
+  --gold-ink: #111318;
+  --red: #C21D17;
+  --red-bg: #FBE3E1;
+  --amber: #8A5200;
+  --amber-bg: #FCEBC4;
+  --slate: #24435E;
+  --slate-bg: #DCE6EE;
+  --right: #0B6E52;
+  --right-bg: #D6EFE6;
+  --miss: #5B6270;
+  --line: #C9CEC6;
+  --focus: #1F5FD6;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1240px;
+  --radius: 4px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0B0E13;
+  --surface: #151A22;
+  --surface-2: #1E2530;
+  --ink: #ECEEF1;
+  --muted: #A9B0BC;
+  --stage: #101C2E;
+  --stage-2: #1A2A42;
+  --stage-ink: #F4F1E8;
+  --stage-muted: #B9C2CF;
+  --gold: #F5C02A;
+  --gold-ink: #111318;
+  --red: #FF6A5E;
+  --red-bg: #3A1513;
+  --amber: #F6C453;
+  --amber-bg: #3A2A0B;
+  --slate: #A9C6E0;
+  --slate-bg: #172636;
+  --right: #4FD8A8;
+  --right-bg: #0F2E24;
+  --miss: #A3AAB6;
+  --line: #2A323E;
+  --focus: #7DB2FF;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px; line-height: 1.55; overflow-x: hidden;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--gold); color: var(--gold-ink); padding: 10px 14px; z-index: 100; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+h1, h2, h3 { margin: 0; line-height: 1; letter-spacing: -0.02em; }
+.display { font-stretch: 72%; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+h2.section-title { font-size: clamp(40px, 6.4vw, 84px); font-stretch: 75%; font-weight: 900; text-transform: uppercase; line-height: 0.95; }
+h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; font-stretch: 88%; line-height: 1.1; }
+p { margin: 0 0 1em; }
+.lede { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; max-width: 46ch; }
+.muted { color: var(--muted); }
+section { padding: clamp(80px, 12vw, 176px) 0 0; }
+.sec-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: clamp(28px, 4vw, 52px); }
+.sec-head p { margin-top: 18px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px;
+  font: inherit; font-weight: 800; font-size: 17px; letter-spacing: 0.01em; cursor: pointer;
+  text-decoration: none; background: var(--gold); color: var(--gold-ink);
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, opacity 160ms ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn.ink { background: var(--ink); color: var(--bg); }
+.btn.small { min-height: 40px; padding: 0 16px; font-size: 15px; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not([disabled]):hover { background: #FFD03D; }
+  .btn.ghost:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .btn.ink:hover { background: var(--muted); }
+}
+
+/* i buttons */
+.i {
+  flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  border-radius: 50%; border: 2px solid currentColor; background: transparent; color: inherit;
+  font: italic 800 14px/1 Georgia, "Times New Roman", serif; cursor: help; vertical-align: middle;
+  opacity: 0.75; transition: opacity 150ms ease, transform 150ms var(--ease-out);
+}
+.i:hover, .i[aria-expanded="true"] { opacity: 1; }
+.i:active { transform: scale(0.92); }
+.sec-head .i { margin-top: 6px; }
+#tip {
+  position: fixed; z-index: 90; max-width: 300px; padding: 12px 14px; border-radius: 6px;
+  background: var(--ink); color: var(--bg); font-size: 15px; line-height: 1.45; font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25); pointer-events: none;
+  opacity: 0; transform: translateY(-4px) scale(0.98); transform-origin: top center;
+  transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+#tip.on { opacity: 1; transform: none; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 50; background: var(--bg); }
+.nav .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+.brand { font-weight: 900; font-stretch: 75%; text-transform: uppercase; font-size: 22px; text-decoration: none; letter-spacing: 0; white-space: nowrap; }
+.brand b { color: var(--red); }
+.nav ul { list-style: none; display: flex; gap: 22px; margin: 0 0 0 auto; padding: 0; }
+.nav ul a { text-decoration: none; font-weight: 600; font-size: 15px; }
+.nav ul a:hover { text-decoration: underline; }
+.theme-btn { background: var(--surface); color: var(--ink); border: 0; border-radius: 999px; min-height: 40px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 160ms var(--ease-out); }
+.theme-btn:active { transform: scale(0.96); }
+.nav .btn.small { white-space: nowrap; }
+@media (max-width: 860px) { .nav ul { display: none; } .theme-btn { margin-left: auto; } }
+@media (max-width: 400px) { .nav .btn.small { display: none; } }
+
+/* Hero */
+.hero { padding-top: clamp(28px, 5vw, 64px); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+.hero h1 { font-size: clamp(64px, 11vw, 168px); line-height: 0.86; }
+.hero h1 > span { display: block; }
+[hidden] { display: none !important; }
+.hero-grid > *, .steps > *, .faq-grid > *, .dev-grid > *, .pg-grid > *, .loading > *, .result > *, .proof-head > * { min-width: 0; }
+.hero h1 .q { color: var(--red); }
+.tagline { font-size: clamp(22px, 2.3vw, 30px); font-weight: 800; font-stretch: 90%; line-height: 1.2; margin: 36px 0 14px; max-width: 26ch; }
+.hero .lede { color: var(--ink); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.rule-line { margin-top: 26px; font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.rule-line strong { background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 3px; font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.02em; }
+.stage-art { position: relative; background: var(--stage); color: var(--stage-ink); border-radius: 6px; overflow: hidden; aspect-ratio: 52 / 46; }
+.stage-art svg { width: 100%; height: 100%; display: block; }
+.bulb { fill: var(--gold); }
+.bulb.alt { animation: blink 1.6s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.hero-stamp { position: absolute; left: 50%; top: 22%; transform: translate(-50%, 0) rotate(-8deg); }
+.stamp {
+  display: inline-block; font-weight: 900; font-stretch: 70%; text-transform: uppercase; line-height: 1;
+  border: 6px solid currentColor; padding: 10px 16px 8px; border-radius: 6px; letter-spacing: 0.02em; white-space: nowrap;
+}
+.hero-stamp .stamp { font-size: clamp(28px, 4.4vw, 58px); background: var(--stage); }
+.stamp.red { color: #FF5A4E; }
+.stamp.neutral { color: #CFE0EE; }
+.stamp.thump { animation: thump 420ms var(--ease-out); }
+@keyframes thump { 0% { transform: scale(1.35); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+/* Scoreboard */
+.scoreboard { margin-top: clamp(36px, 5vw, 64px); background: var(--stage); color: var(--stage-ink); border-radius: 6px; padding: clamp(18px, 2.4vw, 28px); display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: clamp(12px, 2.4vw, 32px); align-items: center; }
+.scoreboard .sb-title { display: flex; gap: 10px; align-items: center; }
+.scoreboard h2 { font-size: 22px; font-stretch: 78%; font-weight: 900; text-transform: uppercase; line-height: 1.05; }
+.sb-games { color: var(--stage-muted); font-size: 14px; margin-top: 4px; }
+.sb-cell { background: var(--stage-2); border-radius: 4px; padding: 14px 18px; }
+.sb-cell .who { font-weight: 700; font-size: 15px; color: var(--stage-muted); }
+.sb-cell .num { font-size: clamp(32px, 4vw, 52px); font-weight: 900; font-stretch: 72%; line-height: 1; font-variant-numeric: tabular-nums; }
+.sb-cell .num small { font-size: 0.5em; color: var(--stage-muted); font-weight: 700; }
+.sb-cell.record .num { color: var(--gold); }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .scoreboard { grid-template-columns: 1fr 1fr 1fr; } .scoreboard .sb-title { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .sb-cell { padding: 10px 10px; } .sb-cell .who { font-size: 13px; } }
+
+/* Why */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 24px); }
+.fact { background: var(--surface); border-radius: 4px; padding: clamp(20px, 2.4vw, 30px); display: flex; flex-direction: column; }
+.fact .big { font-size: clamp(48px, 5.6vw, 80px); font-weight: 900; font-stretch: 70%; line-height: 0.9; color: var(--red); margin-bottom: 16px; }
+.fact p { font-size: 16px; }
+.fact .src { margin-top: auto; font-size: 14px; font-weight: 700; }
+.cutoff { margin-top: clamp(40px, 6vw, 80px); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--ink); color: var(--bg); border-radius: 6px; padding: clamp(28px, 4vw, 52px); }
+.cutoff p { margin: 0; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; font-weight: 800; font-stretch: 85%; max-width: 30ch; }
+@media (max-width: 1000px) { .facts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .cutoff { grid-template-columns: 1fr; } }
+
+/* Play */
+.play-field { background: var(--stage); color: var(--stage-ink); padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 112px); margin-top: 0; }
+#play { padding-top: clamp(80px, 12vw, 176px); }
+#play .section-title { color: var(--stage-ink); }
+#play .muted { color: var(--stage-muted); }
+#play a { color: var(--stage-ink); }
+#play .i { color: var(--stage-ink); }
+.steps { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(20px, 3vw, 40px); align-items: start; }
+.step { background: var(--stage-2); border-radius: 6px; padding: clamp(18px, 2.4vw, 30px); }
+.step-h { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.step-h h3 { color: var(--stage-ink); }
+.tabs { display: flex; gap: 6px; background: var(--stage); padding: 5px; border-radius: 999px; margin-bottom: 20px; width: max-content; max-width: 100%; overflow-x: auto; }
+.tab { border: 0; background: transparent; color: var(--stage-muted); font: inherit; font-weight: 700; font-size: 15px; padding: 9px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--ease-out); }
+.tab:active { transform: scale(0.97); }
+.tab[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); }
+.panel[hidden] { display: none; }
+.drop { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.drop label.file { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; min-height: 180px; border: 2px dashed var(--stage-muted); border-radius: 6px; padding: 20px; cursor: pointer; transition: background-color 160ms ease; }
+.drop label.file:hover { background: color-mix(in srgb, var(--stage-ink) 6%, transparent); }
+.drop label.file strong { font-size: 20px; }
+.drop input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.drop input[type=file]:focus-visible + label.file { outline: 3px solid var(--gold); outline-offset: 3px; }
+.preview { display: flex; gap: 14px; align-items: center; }
+.preview img { width: 112px; height: 112px; object-fit: cover; border-radius: 4px; background: var(--stage); }
+textarea, input[type=text], input[type=password] {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
+  border: 2px solid var(--line); border-radius: 4px; padding: 12px 14px;
+}
+#play textarea { background: var(--stage); color: var(--stage-ink); border-color: #34486A; min-height: 140px; resize: vertical; }
+textarea:focus, input:focus { border-color: var(--focus); outline: none; }
+.field-label { display: block; font-weight: 700; margin-bottom: 8px; }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.preset { text-align: left; font: inherit; color: var(--stage-ink); background: var(--stage); border: 2px solid transparent; border-radius: 6px; padding: 0; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; transition: transform 160ms var(--ease-out), border-color 160ms ease; }
+.preset:active { transform: scale(0.98); }
+.preset[aria-pressed="true"] { border-color: var(--gold); }
+.preset .ph { aspect-ratio: 4 / 3; background: #23365A; display: grid; place-items: center; overflow: hidden; }
+.preset .ph img { width: 100%; height: 100%; object-fit: cover; }
+.preset .ph span { font-weight: 900; font-stretch: 70%; font-size: 30px; text-transform: uppercase; color: var(--stage-muted); padding: 8px; text-align: center; line-height: 1; }
+.preset .tx { padding: 12px 14px 14px; }
+.preset .tx b { display: block; font-size: 16px; line-height: 1.25; }
+.preset .tx small { display: block; margin-top: 4px; color: var(--stage-muted); font-size: 14px; line-height: 1.35; }
+.preset-skel { aspect-ratio: 4 / 5; background: var(--stage); border-radius: 6px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+.guess { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.guess-btn {
+  font: inherit; cursor: pointer; border-radius: 6px; padding: 18px 20px; text-align: left; border: 3px solid transparent;
+  font-weight: 900; font-stretch: 72%; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 44px); line-height: 1;
+  transition: transform 160ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+}
+.guess-btn small { display: block; font-stretch: 100%; text-transform: none; font-weight: 600; font-size: 15px; margin-top: 6px; opacity: 0.85; }
+.guess-btn:active { transform: scale(0.97); }
+.guess-btn.r { background: #4A1512; color: #FFD9D5; }
+.guess-btn.n { background: #13324A; color: #D9ECFA; }
+.guess-btn[aria-pressed="true"] { border-color: var(--gold); }
+.guess-btn[aria-pressed="true"]::after { content: "Your answer"; display: inline-block; margin-top: 10px; font-size: 13px; font-stretch: 100%; text-transform: none; background: var(--gold); color: var(--gold-ink); padding: 3px 9px; border-radius: 999px; font-weight: 800; }
+.go { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.go .btn { width: 100%; min-height: 64px; font-size: 21px; }
+.go-hint { font-size: 15px; color: var(--stage-muted); min-height: 1.4em; margin: 0; }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+
+/* Loading stage */
+.arena[hidden] { display: none; }
+.loading { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(20px, 3vw, 40px); align-items: center; }
+.podiums { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; align-items: end; min-height: 300px; position: relative; padding-top: 70px; }
+.pod { background: var(--stage-2); border-radius: 6px 6px 0 0; text-align: center; padding: 18px 10px; position: relative; transition: background-color 300ms ease; }
+.pod:nth-child(1) { height: 150px; } .pod:nth-child(2) { height: 210px; } .pod:nth-child(3) { height: 130px; }
+.pod b { display: block; font-weight: 900; font-stretch: 72%; text-transform: uppercase; font-size: clamp(20px, 2.4vw, 30px); line-height: 1; }
+.pod .beam { position: absolute; left: 50%; bottom: 100%; width: 140%; height: 70px; transform: translateX(-50%); background: var(--gold); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); opacity: 0; transition: opacity 300ms ease; }
+.pod.lit { background: #2B4166; }
+.pod.lit .beam { opacity: 0.35; }
+.progress { height: 10px; border-radius: 999px; background: var(--stage-2); overflow: hidden; margin: 18px 0 10px; }
+.progress span { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0.02); }
+.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ticks li { display: flex; align-items: center; gap: 12px; color: var(--stage-muted); font-weight: 600; transition: color 200ms ease; }
+.ticks li::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: #34486A; transition: background-color 200ms ease, transform 200ms var(--ease-out); }
+.ticks li.active { color: var(--stage-ink); }
+.ticks li.active::before { background: var(--gold); transform: scale(1.25); animation: pulse 1s ease-in-out infinite; }
+.ticks li.done { color: var(--stage-ink); }
+.ticks li.done::before { background: var(--right); }
+.skel-line { height: 14px; border-radius: 4px; background: var(--stage-2); margin-top: 10px; animation: pulse 1.4s ease-in-out infinite; }
+@media (max-width: 900px) { .loading { grid-template-columns: 1fr; } .podiums { min-height: 240px; } .pod:nth-child(1) { height: 110px; } .pod:nth-child(2) { height: 160px; } .pod:nth-child(3) { height: 96px; } }
+
+/* Result */
+.result { display: grid; gap: clamp(16px, 2vw, 24px); }
+.verdict { background: var(--bg); color: var(--ink); border-radius: 6px; padding: clamp(24px, 4vw, 48px); display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; }
+.verdict .stamp { font-size: clamp(40px, 7vw, 96px); transform: rotate(-4deg); }
+.verdict[data-verdict="RECALLED"] .stamp { color: var(--red); background: var(--red-bg); }
+.verdict[data-verdict="NO_RECALL_FOUND"] .stamp { color: var(--slate); background: var(--slate-bg); }
+.verdict[data-verdict="OBJECTION"] .stamp, .verdict[data-verdict="UNREADABLE"] .stamp { color: var(--amber); background: var(--amber-bg); }
+.verdict .say { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; font-weight: 600; }
+.verdict .say p:last-child { margin-bottom: 0; }
+.host { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+.host q { font-style: italic; color: var(--muted); quotes: "\201C" "\201D"; }
+.result-pods { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 20px); }
+.rp { background: var(--stage-2); border-radius: 6px; padding: clamp(18px, 2.2vw, 26px); }
+.rp .who { font-weight: 700; color: var(--stage-muted); font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.rp .ans { font-weight: 900; font-stretch: 72%; text-transform: uppercase; font-size: clamp(28px, 3vw, 40px); line-height: 1; margin: 10px 0 12px; }
+.mark { display: inline-block; font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 999px; }
+.mark.yes { background: var(--right-bg); color: var(--right); }
+.mark.no { background: #2A3446; color: #D5DCE6; }
+.mark.final { background: var(--gold); color: var(--gold-ink); }
+.mark.none { background: #2A3446; color: var(--stage-muted); }
+.rp p { margin: 12px 0 0; font-size: 15px; color: var(--stage-muted); }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 20px); }
+.card { background: var(--stage-2); border-radius: 6px; padding: clamp(18px, 2.2vw, 26px); min-width: 0; }
+.card h3 { font-size: 20px; display: flex; gap: 8px; align-items: center; margin-bottom: 14px; color: var(--stage-ink); }
+.card.wide { grid-column: 1 / -1; }
+dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 15px; }
+dl.kv dt { color: var(--stage-muted); font-weight: 600; }
+dl.kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.match { display: grid; grid-template-columns: 160px 1fr; gap: 20px; }
+.match.noimg { grid-template-columns: 1fr; }
+#arena, #play, section { scroll-margin-top: 72px; }
+.match img { width: 160px; height: 160px; object-fit: cover; border-radius: 4px; background: var(--bg); }
+.match h4 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; }
+.related { margin: 0; padding-left: 20px; }
+.related li { margin-bottom: 6px; }
+.tl { display: grid; gap: 8px; }
+.tl-row { display: grid; grid-template-columns: 110px 1fr 70px; gap: 10px; align-items: center; font-size: 14px; }
+.tl-row .bar { height: 10px; background: var(--stage); border-radius: 999px; overflow: hidden; }
+.tl-row .bar span { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); transition: transform 700ms var(--ease-out); }
+.tl-row .ms { text-align: right; font-variant-numeric: tabular-nums; color: var(--stage-muted); }
+.result-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.result-actions .btn.ghost { color: var(--stage-ink); }
+.error-box { background: var(--bg); color: var(--ink); border-radius: 6px; padding: clamp(20px, 3vw, 32px); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.error-box p { margin: 0; font-weight: 600; max-width: 60ch; }
+@media (max-width: 760px) {
+  .verdict { grid-template-columns: 1fr; }
+  .result-pods { grid-template-columns: 1fr; }
+  .details { grid-template-columns: 1fr; }
+  .match { grid-template-columns: 1fr; }
+  .match img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .tl-row { grid-template-columns: 90px 1fr 60px; }
+}
+.enter { animation: rise 420ms var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* How */
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+.flow li { position: relative; padding: 0 18px 0 0; }
+.flow .node { background: var(--surface); border-radius: 6px; padding: 20px 18px; min-height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.flow li:nth-child(4) .node { background: var(--ink); color: var(--bg); }
+.flow li:not(:last-child)::after { content: ""; position: absolute; right: 2px; top: 34px; width: 14px; height: 14px; background: var(--red); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.flow .node-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.flow b { font-size: 20px; font-weight: 900; font-stretch: 78%; text-transform: uppercase; line-height: 1.05; }
+.flow p { font-size: 15px; margin: 0; }
+.flow .who-model { font-size: 13px; font-weight: 700; opacity: 0.8; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  .flow { grid-template-columns: 1fr; gap: 14px; }
+  .flow li { padding: 0 0 0 0; }
+  .flow li:not(:last-child)::after { right: auto; left: 28px; top: auto; bottom: -12px; transform: rotate(90deg); }
+}
+.table-wrap { overflow-x: auto; margin-top: clamp(36px, 5vw, 64px); }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; padding: 14px 14px; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-weight: 800; font-size: 15px; background: var(--surface); }
+td code, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 14px; overflow-wrap: anywhere; }
+.models-h { display: flex; align-items: center; gap: 10px; margin-top: clamp(48px, 6vw, 80px); }
+
+/* Proof */
+.proof-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 24px); }
+.score-tile { border-radius: 6px; padding: clamp(22px, 3vw, 36px); background: var(--surface); }
+.score-tile.rec { background: var(--ink); color: var(--bg); }
+.score-tile .n { font-size: clamp(64px, 9vw, 128px); font-weight: 900; font-stretch: 68%; line-height: 0.85; font-variant-numeric: tabular-nums; }
+.score-tile.rec .n { color: var(--gold); }
+.score-tile .l { font-weight: 700; margin-top: 12px; font-size: 18px; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.pill.r { background: var(--red-bg); color: var(--red); }
+.pill.n { background: var(--slate-bg); color: var(--slate); }
+.pill.a { background: var(--amber-bg); color: var(--amber); }
+.pill.ok { background: var(--right-bg); color: var(--right); }
+.empty-note { background: var(--surface); border-radius: 6px; padding: 28px; font-weight: 600; }
+@media (max-width: 640px) { .proof-head { grid-template-columns: 1fr; } }
+
+/* Developers */
+.dev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 24px); }
+.dev-card { background: var(--surface); border-radius: 6px; padding: clamp(20px, 2.6vw, 32px); min-width: 0; }
+.dev-card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.dev-card.wide { grid-column: 1 / -1; }
+pre { margin: 0; background: var(--ink); color: var(--bg); border-radius: 4px; padding: 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; max-width: 100%; }
+pre code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre; }
+.code-block { position: relative; margin-top: 12px; }
+.code-block .copy { position: absolute; top: 8px; right: 8px; }
+.copy { background: var(--gold); color: var(--gold-ink); border: 0; border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; transition: transform 140ms var(--ease-out); }
+.copy:active { transform: scale(0.95); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row input { flex: 1 1 200px; width: auto; }
+.keybox { margin-top: 14px; background: var(--bg); border-radius: 4px; padding: 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.keybox code { font-family: ui-monospace, Consolas, monospace; font-size: 15px; overflow-wrap: anywhere; flex: 1 1 200px; }
+.pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pg-grid textarea { min-height: 160px; font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
+.pg-out pre { min-height: 220px; max-height: 420px; overflow: auto; }
+.status-line { font-size: 14px; margin: 10px 0 0; color: var(--muted); min-height: 1.4em; }
+@media (max-width: 860px) { .dev-grid, .pg-grid { grid-template-columns: 1fr; } }
+
+/* Stack */
+.stack-field { background: var(--ink); color: var(--bg); border-radius: 6px; padding: clamp(24px, 4vw, 52px); }
+.stack-field .section-title { color: var(--bg); }
+.stack-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stack-list li { background: color-mix(in srgb, var(--bg) 9%, var(--ink)); border-radius: 4px; padding: 16px 18px; display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.stack-list b { display: block; font-size: 17px; }
+.stack-list span.d { display: block; font-size: 14px; opacity: 0.8; margin-top: 2px; }
+.rel { margin-top: clamp(28px, 4vw, 44px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.rel div { border-radius: 4px; padding: 18px; background: var(--gold); color: var(--gold-ink); }
+.rel b { display: block; font-size: 19px; font-weight: 900; font-stretch: 80%; text-transform: uppercase; margin-bottom: 6px; }
+.rel p { margin: 0; font-size: 15px; }
+@media (max-width: 960px) { .stack-list, .rel { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .stack-list, .rel { grid-template-columns: 1fr; } }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(28px, 4vw, 64px); }
+details { background: var(--surface); border-radius: 6px; margin-bottom: 10px; }
+summary { cursor: pointer; padding: 18px 20px; font-weight: 800; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 24px; line-height: 1; transition: transform 200ms var(--ease-out); }
+details[open] summary::after { transform: rotate(45deg); }
+details > div { padding: 0 20px 18px; }
+.refs { padding-left: 20px; margin: 0; font-size: 15px; }
+.refs li { margin-bottom: 10px; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+
+/* Footer */
+footer { margin-top: clamp(80px, 12vw, 176px); background: var(--stage); color: var(--stage-ink); padding: clamp(48px, 7vw, 96px) 0 40px; }
+footer .big { font-size: clamp(56px, 12vw, 180px); line-height: 0.85; }
+footer .big .q { color: var(--gold); }
+footer p { margin-top: 28px; max-width: 60ch; }
+footer a { color: var(--stage-ink); }
+
+/* Reveal */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="tip" role="tooltip" hidden></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Recall or Not<b>?</b></a>
+    <ul>
+      <li><a href="#play">Play</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#proof">The proof</a></li>
+      <li><a href="#developers">Developers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">Dark mode</button>
+    <a class="btn small" href="#play">Play now</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- 1. Hero -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 class="display"><span>Recall</span><span>or Not<span class="q">?</span></span></h1>
+        <p class="tagline">Empty your pockets. Beat the AI. The federal record has the final word.</p>
+        <p class="lede">Snap the label on your power bank, charger, earbuds or baby gear, guess if it was recalled, and see who gets it right: you, an AI from memory, or the live US government recall record.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#play">Play now</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+        <p class="rule-line"><strong>The AI reads. The record decides.</strong>
+          <button class="i" type="button" data-tip="Claude models only read the label. Plain code compares the brand and model number against the live CPSC recall database, so the verdict always comes from the federal record.">i</button></p>
+      </div>
+      <div class="stage-art" aria-hidden="true">
+        <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice">
+          <g id="bulbs"></g>
+          <polygon points="95,24 135,24 210,360 10,360" fill="#F2B705" opacity="0.13"/>
+          <polygon points="240,24 280,24 380,360 140,360" fill="#F2B705" opacity="0.18"/>
+          <polygon points="385,24 425,24 510,360 310,360" fill="#F2B705" opacity="0.13"/>
+          <ellipse cx="110" cy="372" rx="88" ry="14" fill="#F2B705" opacity="0.22"/>
+          <ellipse cx="260" cy="372" rx="96" ry="16" fill="#F2B705" opacity="0.3"/>
+          <ellipse cx="410" cy="372" rx="88" ry="14" fill="#F2B705" opacity="0.22"/>
+          <rect x="45" y="290" width="130" height="90" fill="#22385A"/>
+          <rect x="190" y="250" width="140" height="130" fill="#2B4166"/>
+          <rect x="345" y="306" width="130" height="74" fill="#22385A"/>
+          <text x="110" y="342" text-anchor="middle" fill="#F4F1E8" font-family="Archivo, sans-serif" font-weight="900" font-size="26" style="font-stretch:72%">YOU</text>
+          <text x="260" y="300" text-anchor="middle" fill="#F2B705" font-family="Archivo, sans-serif" font-weight="900" font-size="26" style="font-stretch:72%">THE RECORD</text>
+          <text x="410" y="352" text-anchor="middle" fill="#F4F1E8" font-family="Archivo, sans-serif" font-weight="900" font-size="26" style="font-stretch:72%">AI ALONE</text>
+          <rect x="0" y="380" width="520" height="80" fill="#0A1322"/>
+        </svg>
+        <div class="hero-stamp"><span class="stamp red" id="heroStamp">Recalled</span></div>
+      </div>
+    </div>
+
+    <div class="scoreboard" aria-live="polite">
+      <div class="sb-title">
+        <div>
+          <h2>Live scoreboard</h2>
+          <div class="sb-games" id="sbGames">Loading the tally</div>
+        </div>
+        <button class="i" type="button" data-tip="Every game played on this site adds to one shared tally, stored in Amazon DynamoDB. It counts how often each contestant matched the federal record.">i</button>
+      </div>
+      <div class="sb-cell"><div class="who">You, the players</div><div class="num" id="sbYou">0<small>/0</small></div></div>
+      <div class="sb-cell"><div class="who">AI alone</div><div class="num" id="sbAi">0<small>/0</small></div></div>
+      <div class="sb-cell record"><div class="who">The Record</div><div class="num" id="sbRec">0<small>/0</small></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Why -->
+<section id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <h2 class="section-title" id="why-h">Why it matters</h2>
+        <p class="lede">Recalled products keep living in pockets, nurseries and resale listings long after the announcement.</p>
+      </div>
+      <button class="i" type="button" data-tip="Each figure below links to its original source so you can read the full report.">i</button>
+    </div>
+    <div class="facts">
+      <article class="fact reveal">
+        <div class="big">1M+</div>
+        <p>Anker recalled more than 1 million power banks in June 2025 for fire and burn hazards.</p>
+        <a class="src" href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener">Source: CPSC</a>
+      </article>
+      <article class="fact reveal">
+        <div class="big">~100</div>
+        <p>About 100 infant deaths were reported with the Fisher-Price Rock 'n Play sleeper.</p>
+        <a class="src" href="https://www.cpsc.gov/Recalls/2023/Fisher-Price-Reannounces-Recall-of-4-7-Million-Rock-n-Play-Sleepers-At-Least-Eight-Deaths-Occurred-After-Recall" target="_blank" rel="noopener">Source: CPSC, 2023</a>
+      </article>
+      <article class="fact reveal">
+        <div class="big">4 of 4</div>
+        <p>In 2026, Consumer Reports found banned or recalled children's products for sale on all four marketplaces it checked.</p>
+        <a class="src" href="https://www.consumerreports.org/babies-kids/how-to-avoid-unsafe-used-baby-gear-when-shopping-online-a7805010094/" target="_blank" rel="noopener">Source: Consumer Reports</a>
+      </article>
+      <article class="fact reveal">
+        <div class="big">22%</div>
+        <p>Only 22% of recalled children's products in 2022 reports were returned, replaced or repaired.</p>
+        <a class="src" href="https://6abc.com/post/kids-in-danger-recall-report-children-product-safety/15296263/" target="_blank" rel="noopener">Source: Kids In Danger via 6abc</a>
+      </article>
+    </div>
+    <div class="cutoff reveal">
+      <p>An AI model's memory stops at its training cutoff. Recalls do not.</p>
+      <button class="i" type="button" style="color:inherit" data-tip="Every language model learns from data up to a fixed date. Recalls announced after that date are invisible to it, which is why this game checks the live CPSC database every time.">i</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Play -->
+<section id="play" aria-labelledby="play-h" class="play-field">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 class="section-title" id="play-h">Play the game</h2>
+        <p class="lede muted">Pick an item, lock in your guess, then ask the record. A round takes about 10 to 20 seconds.</p>
+      </div>
+      <button class="i" type="button" data-tip="Three contestants answer at once: you, Claude Haiku 4.5 from memory, and the live federal record checked by code. The host reads the result aloud.">i</button>
+    </div>
+
+    <div id="setup" class="steps">
+      <div class="step">
+        <div class="step-h"><h3>Choose your item</h3>
+          <button class="i" type="button" data-tip="Photograph the label with the model number, type the label text yourself, or pick a ready-made item. Photos are shrunk in your browser before upload.">i</button></div>
+        <div class="tabs" role="tablist" aria-label="How to add your item">
+          <button class="tab" role="tab" id="tab-photo" aria-controls="panel-photo" aria-selected="true">Photo</button>
+          <button class="tab" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1">Type the label</button>
+          <button class="tab" role="tab" id="tab-preset" aria-controls="panel-preset" aria-selected="false" tabindex="-1">Pick an item</button>
+        </div>
+        <div class="panel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
+          <div class="drop">
+            <input type="file" id="file" accept="image/*" capture="environment">
+            <label class="file" for="file"><strong>Take or upload a label photo</strong><span class="muted">Get the brand and model number in frame. Close and well lit works best.</span></label>
+            <div class="preview" id="preview" hidden><img id="previewImg" alt="Your label photo"><div><b id="previewName">Photo ready</b><br><button class="btn small ghost" type="button" id="clearPhoto" style="margin-top:8px;color:var(--stage-ink)">Choose another</button></div></div>
+          </div>
+        </div>
+        <div class="panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+          <label class="field-label" for="labelText">Label text <button class="i" type="button" data-tip="Bring your own data: copy the brand, product name and model number exactly as printed. Text skips the photo reading step.">i</button></label>
+          <textarea id="labelText" placeholder="Example: Anker PowerCore 10000, Model A1263, 10000mAh"></textarea>
+        </div>
+        <div class="panel" id="panel-preset" role="tabpanel" aria-labelledby="tab-preset" hidden>
+          <div class="presets" id="presets"><div class="preset-skel"></div><div class="preset-skel"></div><div class="preset-skel"></div></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-h"><h3>Lock in your guess</h3>
+          <button class="i" type="button" data-tip="Your answer is saved before anything is checked, so the scoreboard stays fair.">i</button></div>
+        <div class="guess" role="group" aria-label="Your guess">
+          <button class="guess-btn r" type="button" data-guess="recalled" aria-pressed="false">Recalled</button>
+          <button class="guess-btn n" type="button" data-guess="not_recalled" aria-pressed="false">Not recalled</button>
+        </div>
+        <div class="go">
+          <button class="btn" type="button" id="goBtn" disabled>Ask the record</button>
+          <p class="go-hint" id="goHint" aria-live="polite">Add an item and lock in a guess to play.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="arena" class="arena" hidden aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 4. How it works -->
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <h2 class="section-title" id="how-h">How it works</h2>
+        <p class="lede">Two Claude models read. Code decides. Polly announces.</p>
+      </div>
+      <button class="i" type="button" data-tip="One AWS Lambda function runs the whole pipeline. Models never issue the verdict; they only extract text from the label.">i</button>
+    </div>
+    <ol class="flow reveal" aria-label="The pipeline">
+      <li><div class="node"><div class="node-top"><b>Photo</b><button class="i" type="button" data-tip="The browser shrinks the photo to at most 1280 pixels as a JPEG and sends it as base64 to the Lambda Function URL.">i</button></div><p>You snap the label or type it in.</p></div></li>
+      <li><div class="node"><div class="node-top"><b>Sonnet 4.6 reads</b><button class="i" type="button" data-tip="Bedrock Converse API with a tool schema forces structured output: brand, product, model number, date code, UPC and a confidence level.">i</button></div><p>It pulls brand, product and model number off the fine print.</p><span class="who-model">us.anthropic.claude-sonnet-4-6</span></div></li>
+      <li><div class="node"><div class="node-top"><b>Haiku 4.5 cross-examines</b><button class="i" type="button" data-tip="Haiku independently re-reads only the model number. If the two readers disagree, the verdict is OBJECTION and you are asked for a closer photo.">i</button></div><p>A second model double checks the model number.</p><span class="who-model">us.anthropic.claude-haiku-4-5-20251001-v1:0</span></div></li>
+      <li><div class="node"><div class="node-top"><b>Code checks the record</b><button class="i" type="button" data-tip="Python queries the live CPSC Recalls API on saferproducts.gov and matches brand plus model number in code. A cached copy of recent recalls covers any network hiccup.">i</button></div><p>The live federal recall database gives the verdict.</p><span class="who-model">CPSC Recalls API</span></div></li>
+      <li><div class="node"><div class="node-top"><b>Polly hosts</b><button class="i" type="button" data-tip="Amazon Polly generative engine, voice Matthew, turns the host line into MP3 audio returned with the result.">i</button></div><p>The host reads the result out loud.</p><span class="who-model">Amazon Polly generative, Matthew</span></div></li>
+    </ol>
+
+    <div class="models-h reveal"><h3>Why each model</h3><button class="i" type="button" data-tip="If a model is throttled or unavailable, the Lambda falls back through a chain of backup model IDs in order.">i</button></div>
+    <div class="table-wrap reveal" style="margin-top:18px">
+      <table>
+        <thead><tr><th scope="col">Role</th><th scope="col">Model</th><th scope="col">Why it fits</th><th scope="col">Model ID</th></tr></thead>
+        <tbody>
+          <tr><td>Label reader</td><td>Claude Sonnet 4.6</td><td>Best at fine print on labels; returns structured output through the Converse tool schema.</td><td><code>us.anthropic.claude-sonnet-4-6</code><br><span class="muted" style="font-size:14px">Backup: <code>global.anthropic.claude-sonnet-4-6</code></span></td></tr>
+          <tr><td>Cross-examiner and the memory-only contestant</td><td>Claude Haiku 4.5</td><td>Fast and low cost; an independent second reader and the contestant answering from memory alone.</td><td><code>us.anthropic.claude-haiku-4-5-20251001-v1:0</code></td></tr>
+          <tr><td>Host voice</td><td>Amazon Polly generative</td><td>A natural, expressive game show voice (Matthew).</td><td><code>Engine: generative, Voice: Matthew</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Proof -->
+<section id="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <h2 class="section-title" id="proof-h">The proof</h2>
+        <p class="lede" id="proofLede">We ran known recalled and never recalled products past both contestants.</p>
+      </div>
+      <button class="i" type="button" data-tip="A benchmark script sends each item to the AI alone and to the full record pipeline, then compares both against the known truth from cpsc.gov.">i</button>
+    </div>
+    <div id="bench"><div class="empty-note">Loading the benchmark.</div></div>
+  </div>
+</section>
+
+<!-- 6. Developers -->
+<section id="developers" aria-labelledby="dev-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <h2 class="section-title" id="dev-h">Developers</h2>
+        <p class="lede">Use the same recall check from your own app or agent, through a REST API or MCP.</p>
+      </div>
+      <button class="i" type="button" data-tip="The REST endpoint and the MCP tool run the exact same pipeline as the game, minus the host audio.">i</button>
+    </div>
+    <div class="dev-grid">
+      <div class="dev-card reveal">
+        <h3>Get an API key <button class="i" type="button" data-tip="Keys are stored hashed in Amazon DynamoDB. The full key is shown only once, right here.">i</button></h3>
+        <form id="keyForm" class="row">
+          <label class="sr" for="keyName">Name for your key</label>
+          <input type="text" id="keyName" placeholder="Your app or team name" maxlength="60" required>
+          <button class="btn small ink" type="submit">Create key</button>
+        </form>
+        <div id="keyOut"></div>
+      </div>
+      <div class="dev-card reveal">
+        <h3>REST: POST /v1/check <button class="i" type="button" data-tip="Send label_text, image_b64 or preset_id with your key in the x-api-key header. The response is the same JSON as the game, without audio.">i</button></h3>
+        <div class="code-block"><button class="copy" type="button" data-copy="curlCode">Copy</button><pre><code id="curlCode"></code></pre></div>
+      </div>
+      <div class="dev-card reveal">
+        <h3>MCP server <button class="i" type="button" data-tip="Streamable HTTP, JSON-RPC 2.0, stateless. Supports initialize, tools/list and tools/call. The tool check_recall takes label_text or image_b64.">i</button></h3>
+        <p>Endpoint <code class="mono" id="mcpUrl">/mcp</code>, tool <code class="mono">check_recall</code>. Add this to your MCP client config:</p>
+        <div class="code-block"><button class="copy" type="button" data-copy="mcpCode">Copy</button><pre><code id="mcpCode"></code></pre></div>
+      </div>
+      <div class="dev-card reveal">
+        <h3>What you get back <button class="i" type="button" data-tip="Verdict is one of RECALLED, NO_RECALL_FOUND, OBJECTION or UNREADABLE, plus the recall match with its cpsc.gov link and the date checked.">i</button></h3>
+        <p>A verdict from the record, the label testimony, the cross-examination, the matched recall with its cpsc.gov link, and the date of the check. A miss reads "No recall found in the CPSC record as of" that date.</p>
+        <p class="muted">CORS is open, so browser apps can call it directly.</p>
+      </div>
+      <div class="dev-card wide reveal">
+        <h3>Playground <button class="i" type="button" data-tip="Runs a live call to /v1/check from your browser with the key above. Long base64 fields are shortened in the display.">i</button></h3>
+        <div class="pg-grid">
+          <div>
+            <label class="field-label" for="pgKey">API key</label>
+            <input type="password" id="pgKey" placeholder="ron_..." autocomplete="off">
+            <label class="field-label" for="pgBody" style="margin-top:14px">Request body (JSON)</label>
+            <textarea id="pgBody">{"label_text": "Anker PowerCore 10000, Model A1263"}</textarea>
+            <div class="row" style="margin-top:12px"><button class="btn small ink" type="button" id="pgSend">Send request</button></div>
+            <p class="status-line" id="pgStatus" aria-live="polite"></p>
+          </div>
+          <div class="pg-out"><span class="field-label">Response</span><pre><code id="pgOut">Responses appear here.</code></pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Stack -->
+<section id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <div class="stack-field reveal">
+      <div class="sec-head">
+        <h2 class="section-title" id="stack-h">Built with</h2>
+        <button class="i" type="button" style="color:inherit" data-tip="Everything runs serverless in us-west-2: one Lambda function, one DynamoDB table, and managed AI services.">i</button>
+      </div>
+      <ul class="stack-list">
+        <li><div><b>Amazon Bedrock</b><span class="d">Claude Sonnet 4.6 and Claude Haiku 4.5</span></div><button class="i" type="button" data-tip="Cross-region inference profiles us.anthropic.claude-sonnet-4-6 and us.anthropic.claude-haiku-4-5-20251001-v1:0.">i</button></li>
+        <li><div><b>Bedrock Converse API</b><span class="d">Tool schema for structured output</span></div><button class="i" type="button" data-tip="A forced tool call returns the label fields as validated JSON instead of free text.">i</button></li>
+        <li><div><b>Amazon Polly</b><span class="d">Generative voice, Matthew</span></div><button class="i" type="button" data-tip="SynthesizeSpeech with the generative engine returns MP3 audio for the host line.">i</button></li>
+        <li><div><b>AWS Lambda</b><span class="d">Python 3.12 with a Function URL</span></div><button class="i" type="button" data-tip="A single function serves the page, the JSON API and the MCP endpoint. Only boto3 and the standard library.">i</button></li>
+        <li><div><b>Amazon DynamoDB</b><span class="d">Scoreboard and hashed API keys</span></div><button class="i" type="button" data-tip="Atomic counters keep the shared scoreboard accurate under concurrent games.">i</button></li>
+        <li><div><b>AWS X-Ray</b><span class="d">Tracing for every step</span></div><button class="i" type="button" data-tip="Active tracing shows how long each model call, the CPSC lookup and Polly take.">i</button></li>
+        <li><div><b>Amazon CloudWatch</b><span class="d">Structured logs</span></div><button class="i" type="button" data-tip="Each game logs its verdict, models used and timings for debugging and review.">i</button></li>
+        <li><div><b>CPSC Recalls API</b><span class="d">saferproducts.gov, live</span></div><button class="i" type="button" data-tip="The official US Consumer Product Safety Commission recall feed, queried at play time.">i</button></li>
+        <li><div><b>MCP</b><span class="d">Model Context Protocol server</span></div><button class="i" type="button" data-tip="Any MCP client, such as Claude Code, can call check_recall as a tool.">i</button></li>
+      </ul>
+      <div class="rel">
+        <div><b>Model failover chain</b><p>Throttled or unavailable models fall back in order, including global.anthropic.claude-sonnet-4-6.</p></div>
+        <div><b>Cached CPSC fallback</b><p>A cached recall snapshot keeps the game running if the live feed is slow.</p></div>
+        <div><b>Careful wording</b><p>It never calls a product "safe". It says "No recall found as of" the date checked.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="section-title" id="faq-h">Questions</h2>
+      <button class="i" type="button" data-tip="Plain answers for first time players.">i</button>
+    </div>
+    <div class="faq-grid">
+      <div class="reveal">
+        <details><summary>Does "No recall found" mean my product is fine?</summary><div><p>It means the CPSC record had no matching recall on the date shown. Recalls can be announced later, and some products are recalled by the maker directly, so also check the manufacturer's site.</p></div></details>
+        <details><summary>Why can the AI alone get it wrong?</summary><div><p>A model answering from memory only knows what it learned before its training cutoff. Recalls announced after that date are new to it. The record is checked live every game.</p></div></details>
+        <details><summary>What happens to my photo?</summary><div><p>Your browser shrinks it, then it is sent once to Amazon Bedrock to read the label. The game keeps the verdict and the tally, not your photo.</p></div></details>
+        <details><summary>What is an OBJECTION?</summary><div><p>Two different models read the model number. When they see different numbers, the game asks for a closer photo of the model number instead of guessing.</p></div></details>
+        <details><summary>Which products work best?</summary><div><p>Anything with a printed label and model number: power banks, chargers, earbuds, space heaters, toys and baby gear. Look on the back or bottom.</p></div></details>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-bottom:16px">References</h3>
+        <ol class="refs">
+          <li><a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener">CPSC Recalls</a></li>
+          <li><a href="https://www.cpsc.gov/Recalls/2023/Fisher-Price-Reannounces-Recall-of-4-7-Million-Rock-n-Play-Sleepers-At-Least-Eight-Deaths-Occurred-After-Recall" target="_blank" rel="noopener">CPSC: Fisher-Price reannounces Rock 'n Play recall (2023)</a></li>
+          <li><a href="https://www.consumerreports.org/babies-kids/how-to-avoid-unsafe-used-baby-gear-when-shopping-online-a7805010094/" target="_blank" rel="noopener">Consumer Reports: used baby gear sold online</a></li>
+          <li><a href="https://6abc.com/post/kids-in-danger-recall-report-children-product-safety/15296263/" target="_blank" rel="noopener">6abc: Kids In Danger recall report</a></li>
+          <li><a href="https://www.saferproducts.gov/" target="_blank" rel="noopener">SaferProducts.gov and the CPSC Recalls API</a></li>
+          <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html" target="_blank" rel="noopener">Amazon Bedrock Converse API</a></li>
+          <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big display">Recall or Not<span class="q">?</span></div>
+    <p>Built at the AWS re:Invent 2026 Builder Loft in 60 minutes with parallel Claude Code agents.</p>
+    <p><a href="https://github.com/usv240/recall-or-not" target="_blank" rel="noopener">github.com/usv240/recall-or-not</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeUrl(u) { if (!u) return ''; try { var x = new URL(u, location.href); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (e) { return ''; } }
+  function has(v) { return v !== undefined && v !== null && v !== ''; }
+
+  async function api(path, opts) {
+    opts = opts || {};
+    var headers = Object.assign({}, opts.headers || {});
+    if (opts.body) headers['content-type'] = 'application/json';
+    var r = await fetch(path, Object.assign({}, opts, { headers: headers }));
+    var text = await r.text();
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+    if (!r.ok) {
+      var msg = (data && (data.message || data.error)) || ('The server answered with status ' + r.status + '.');
+      var err = new Error(typeof msg === 'string' ? msg : JSON.stringify(msg));
+      err.status = r.status; err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  /* Theme */
+  var themeBtn = $('#themeBtn');
+  function syncTheme() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ron-theme', next); } catch (e) {}
+    syncTheme();
+  });
+  syncTheme();
+
+  /* Info tooltips */
+  var tip = $('#tip'), tipOwner = null, pinned = false, hideT = null;
+  $$('.i').forEach(function (b) {
+    b.setAttribute('aria-expanded', 'false');
+    if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'More info: ' + (b.dataset.tip || '').slice(0, 60));
+  });
+  function placeTip(btn) {
+    var r = btn.getBoundingClientRect();
+    var w = Math.min(300, window.innerWidth - 32);
+    tip.style.width = w + 'px';
+    var left = r.left + r.width / 2 - w / 2;
+    left = Math.max(16, Math.min(left, window.innerWidth - 16 - w));
+    tip.style.left = left + 'px';
+    var th = tip.offsetHeight;
+    var top = r.bottom + 10;
+    if (top + th > window.innerHeight - 8) top = Math.max(8, r.top - 10 - th);
+    tip.style.top = top + 'px';
+  }
+  function showTip(btn) {
+    clearTimeout(hideT);
+    if (tipOwner && tipOwner !== btn) { tipOwner.setAttribute('aria-expanded', 'false'); tipOwner.removeAttribute('aria-describedby'); }
+    tipOwner = btn;
+    tip.textContent = btn.dataset.tip || '';
+    tip.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-describedby', 'tip');
+    placeTip(btn);
+    requestAnimationFrame(function () { tip.classList.add('on'); });
+  }
+  function hideTip() {
+    if (!tipOwner) return;
+    tip.classList.remove('on');
+    tipOwner.setAttribute('aria-expanded', 'false');
+    tipOwner.removeAttribute('aria-describedby');
+    tipOwner = null; pinned = false; tip.hidden = true;
+  }
+  document.addEventListener('mouseover', function (e) {
+    var b = e.target.closest && e.target.closest('.i');
+    if (b && !pinned) showTip(b);
+  });
+  document.addEventListener('mouseout', function (e) {
+    var b = e.target.closest && e.target.closest('.i');
+    if (b && !pinned) { hideT = setTimeout(hideTip, 100); }
+  });
+  document.addEventListener('focusin', function (e) {
+    var b = e.target.closest && e.target.closest('.i');
+    if (b) { pinned = false; showTip(b); }
+  });
+  document.addEventListener('focusout', function (e) {
+    var b = e.target.closest && e.target.closest('.i');
+    if (b && !pinned) hideTip();
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.i');
+    if (b) {
+      e.preventDefault(); e.stopPropagation();
+      if (tipOwner === b && pinned) { hideTip(); return; }
+      showTip(b); pinned = true; return;
+    }
+    if (pinned) hideTip();
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', function () { if (tipOwner) placeTip(tipOwner); }, { passive: true });
+  window.addEventListener('resize', hideTip);
+
+  /* Hero bulbs and stamp */
+  (function () {
+    var g = $('#bulbs'); if (!g) return;
+    var html = '';
+    for (var x = 14, n = 0; x < 520; x += 26, n++) html += '<circle class="bulb' + (n % 2 ? ' alt' : '') + '" cx="' + x + '" cy="12" r="5"/>';
+    g.innerHTML = html;
+    var stamp = $('#heroStamp'), on = true;
+    if (reduce) return;
+    setInterval(function () {
+      on = !on;
+      stamp.textContent = on ? 'Recalled' : 'No recall found';
+      stamp.className = 'stamp ' + (on ? 'red' : 'neutral');
+      void stamp.offsetWidth; stamp.classList.add('thump');
+    }, 2800);
+  })();
+
+  /* Reveal */
+  (function () {
+    var els = $$('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var sibs = $$('.reveal', en.target.parentElement);
+          var idx = Math.max(0, sibs.indexOf(en.target));
+          en.target.style.transitionDelay = Math.min(idx, 4) * 70 + 'ms';
+          en.target.classList.add('in'); io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -60px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 4000);
+  })();
+
+  /* Scoreboard */
+  function cellHTML(o) { o = o || {}; var r = Number(o.right) || 0, p = Number(o.played) || 0; return r + '<small>/' + p + '</small>'; }
+  function renderScore(sb) {
+    if (!sb || typeof sb !== 'object') return;
+    $('#sbYou').innerHTML = cellHTML(sb.you);
+    $('#sbAi').innerHTML = cellHTML(sb.ai);
+    $('#sbRec').innerHTML = cellHTML(sb.record);
+    var g = Number(sb.games);
+    if (!g && sb.record) g = Number(sb.record.played) || 0;
+    $('#sbGames').textContent = (g || 0) + (g === 1 ? ' game played' : ' games played') + '. Right out of played.';
+  }
+  function loadScore() {
+    api('/api/scoreboard').then(renderScore).catch(function () { $('#sbGames').textContent = 'The tally refreshes after your first game.'; });
+  }
+  loadScore();
+
+  /* Play: state */
+  var state = { mode: 'photo', image_b64: null, label_text: '', preset_id: null, preset_title: '', guess: null };
+  var lastPayload = null;
+  var goBtn = $('#goBtn'), goHint = $('#goHint');
+  function itemReady() {
+    if (state.mode === 'photo') return !!state.image_b64;
+    if (state.mode === 'text') return state.label_text.trim().length >= 3;
+    return !!state.preset_id;
+  }
+  function refreshGo() {
+    var a = itemReady(), b = !!state.guess;
+    goBtn.disabled = !(a && b);
+    goHint.textContent = a && b ? 'Ready when you are.' : (!a && !b ? 'Add an item and lock in a guess to play.' : (!a ? 'Now add an item.' : 'Now lock in your guess.'));
+  }
+
+  /* Tabs */
+  var tabs = $$('.tab');
+  function selectTab(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      $('#' + x.getAttribute('aria-controls')).hidden = !on;
+    });
+    state.mode = t.id.replace('tab-', '');
+    if (focus) t.focus();
+    if (state.mode === 'preset' && !presetsLoaded) loadPresets();
+    refreshGo();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        selectTab(tabs[n], true);
+      }
+    });
+  });
+
+  /* Photo */
+  function downscale(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, 1280 / Math.max(w, h));
+          w = Math.max(1, Math.round(w * s)); h = Math.max(1, Math.round(h * s));
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.85));
+        } catch (e) { reject(e); } finally { URL.revokeObjectURL(url); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('That file could not be opened as an image. Try a JPEG or PNG.')); };
+      img.src = url;
+    });
+  }
+  $('#file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    $('#previewName').textContent = 'Preparing photo';
+    downscale(f).then(function (dataUrl) {
+      state.image_b64 = dataUrl.split(',')[1];
+      $('#previewImg').src = dataUrl;
+      $('#previewName').textContent = 'Photo ready';
+      $('#preview').hidden = false;
+      refreshGo();
+    }).catch(function (err) {
+      state.image_b64 = null;
+      $('#preview').hidden = false;
+      $('#previewImg').removeAttribute('src');
+      $('#previewName').textContent = err.message || 'Try another photo.';
+      refreshGo();
+    });
+  });
+  $('#clearPhoto').addEventListener('click', function () {
+    state.image_b64 = null; $('#file').value = ''; $('#preview').hidden = true; refreshGo(); $('#file').click();
+  });
+  $('#labelText').addEventListener('input', function (e) { state.label_text = e.target.value; refreshGo(); });
+
+  /* Presets */
+  var presetsLoaded = false;
+  function loadPresets() {
+    var box = $('#presets');
+    box.innerHTML = '<div class="preset-skel"></div><div class="preset-skel"></div><div class="preset-skel"></div>';
+    api('/api/presets').then(function (data) {
+      var list = Array.isArray(data) ? data : (data && (data.presets || data.items)) || [];
+      presetsLoaded = true;
+      if (!list.length) { box.innerHTML = '<p class="muted">Ready-made items are on their way. Try a photo or type a label meanwhile.</p>'; return; }
+      box.innerHTML = list.map(function (p) {
+        var img = safeUrl(p.image_url);
+        var short = String(p.title || 'Item').split(/\s+/).slice(0, 2).join(' ');
+        return '<button class="preset" type="button" aria-pressed="false" data-preset-id="' + esc(p.id) + '" data-title="' + esc(p.title) + '">' +
+          '<span class="ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span>' + esc(short) + '</span>') + '</span>' +
+          '<span class="tx"><b>' + esc(p.title || 'Item') + '</b>' + (p.hint ? '<small>' + esc(p.hint) + '</small>' : '') + '</span></button>';
+      }).join('');
+      $$('.preset', box).forEach(function (b) {
+        var im = b.querySelector('img');
+        if (im) im.addEventListener('error', function () { im.parentNode.innerHTML = '<span>' + esc(String(b.dataset.title || '').split(/\s+/).slice(0, 2).join(' ')) + '</span>'; });
+        b.addEventListener('click', function () {
+          $$('.preset', box).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true');
+          state.preset_id = b.dataset.presetId; state.preset_title = b.dataset.title || '';
+          refreshGo();
+        });
+      });
+    }).catch(function () {
+      box.innerHTML = '<div><p>Ready-made items did not load this time.</p><button class="btn small" type="button" id="presetRetry">Try again</button></div>';
+      $('#presetRetry').addEventListener('click', loadPresets);
+    });
+  }
+  loadPresets();
+
+  /* Guess */
+  $$('.guess-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.guess-btn').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      state.guess = b.dataset.guess;
+      refreshGo();
+    });
+  });
+
+  /* Loading stage */
+  var arena = $('#arena'), setup = $('#setup');
+  var STEPS = [
+    { t: 'Sonnet reads the label', pod: 1 },
+    { t: 'Haiku cross-examines the model number', pod: 1 },
+    { t: 'AI alone answers from memory', pod: 2 },
+    { t: 'Searching the live CPSC record', pod: 1 },
+    { t: 'Host warming up', pod: -1 }
+  ];
+  var timers = [], progAnim = null;
+  function startLoading() {
+    setup.hidden = true; arena.hidden = false;
+    arena.innerHTML =
+      '<div class="loading enter">' +
+        '<div class="podiums" aria-hidden="true">' +
+          '<div class="pod" data-pod="0"><span class="beam"></span><b>You</b><div class="skel-line"></div></div>' +
+          '<div class="pod" data-pod="1"><span class="beam"></span><b>The Record</b><div class="skel-line"></div><div class="skel-line" style="width:70%;margin-inline:auto"></div></div>' +
+          '<div class="pod" data-pod="2"><span class="beam"></span><b>AI alone</b><div class="skel-line"></div></div>' +
+        '</div>' +
+        '<div><h3 style="color:var(--stage-ink)">The contestants are thinking</h3>' +
+          '<div class="progress" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="100"><span id="prog"></span></div>' +
+          '<ol class="ticks" id="ticks">' + STEPS.map(function (s) { return '<li>' + esc(s.t) + '</li>'; }).join('') + '</ol>' +
+        '</div>' +
+      '</div>';
+    var pods = $$('.pod', arena), lis = $$('#ticks li', arena);
+    pods[0].classList.add('lit');
+    var at = [0, 2600, 5200, 8000, 12500];
+    STEPS.forEach(function (s, i) {
+      timers.push(setTimeout(function () {
+        lis.forEach(function (li, j) { li.className = j < i ? 'done' : (j === i ? 'active' : ''); });
+        pods.forEach(function (p, k) { p.classList.toggle('lit', k === 0 || k === s.pod || s.pod === -1); });
+      }, at[i]));
+    });
+    var bar = $('#prog', arena);
+    if (bar.animate && !reduce) {
+      progAnim = bar.animate([{ transform: 'scaleX(0.02)' }, { transform: 'scaleX(0.6)', offset: 0.4 }, { transform: 'scaleX(0.92)' }], { duration: 20000, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' });
+    } else { bar.style.transform = 'scaleX(0.6)'; }
+    arena.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  function stopLoading() { timers.forEach(clearTimeout); timers = []; if (progAnim) { try { progAnim.cancel(); } catch (e) {} progAnim = null; } }
+
+  /* Play */
+  function buildPayload() {
+    var p = { guess: state.guess };
+    if (state.mode === 'photo') p.image_b64 = state.image_b64;
+    else if (state.mode === 'text') p.label_text = state.label_text.trim();
+    else p.preset_id = state.preset_id;
+    return p;
+  }
+  function play(payload) {
+    lastPayload = payload;
+    startLoading();
+    api('/api/play', { method: 'POST', body: JSON.stringify(payload) }).then(function (data) {
+      stopLoading();
+      renderResult(data || {});
+      if (data && data.scoreboard) renderScore(data.scoreboard); else loadScore();
+    }).catch(function (err) {
+      stopLoading();
+      showError(err);
+    });
+  }
+  goBtn.addEventListener('click', function () { if (!goBtn.disabled) play(buildPayload()); });
+
+  function showError(err) {
+    var msg = (err && err.message) || 'The round did not finish.';
+    if (err && err.name === 'TypeError') msg = 'We could not reach the game server. Check your connection and try again.';
+    arena.innerHTML = '<div class="error-box enter" role="alert"><p>That round did not finish: ' + esc(msg) + '</p>' +
+      '<div class="row"><button class="btn" type="button" id="retryBtn">Try again</button><button class="btn ghost" type="button" id="backBtn">Change item</button></div></div>';
+    $('#retryBtn').addEventListener('click', function () { play(lastPayload); });
+    $('#backBtn').addEventListener('click', resetPlay);
+  }
+  function resetPlay() {
+    stopAudio();
+    arena.hidden = true; arena.innerHTML = ''; setup.hidden = false;
+    state.guess = null;
+    $$('.guess-btn').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    refreshGo();
+    $('#play').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* Result */
+  var VERDICTS = {
+    RECALLED: { label: 'Recalled', cls: 'r' },
+    NO_RECALL_FOUND: { label: 'No recall found', cls: 'n' },
+    OBJECTION: { label: 'Objection', cls: 'a' },
+    UNREADABLE: { label: 'Unreadable', cls: 'a' }
+  };
+  function ansLabel(a) {
+    if (a === true) return 'Recalled';
+    if (a === false) return 'Not recalled';
+    var s = String(a || '').toLowerCase();
+    if (s === 'recalled') return 'Recalled';
+    if (s === 'not_recalled' || s === 'not recalled') return 'Not recalled';
+    if (VERDICTS[String(a).toUpperCase()]) return VERDICTS[String(a).toUpperCase()].label;
+    return a ? String(a).replace(/_/g, ' ') : 'No answer';
+  }
+  function mark(right) {
+    if (right === true) return '<span class="mark yes">Right</span>';
+    if (right === false) return '<span class="mark no">Missed this one</span>';
+    return '<span class="mark none">No ruling this round</span>';
+  }
+  function kv(rows) {
+    var out = rows.filter(function (r) { return has(r[1]); }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + (r[2] ? r[1] : esc(r[1])) + '</dd>'; }).join('');
+    return out ? '<dl class="kv">' + out + '</dl>' : '<p class="muted">Nothing to show for this round.</p>';
+  }
+  function fmtDate(d) {
+    if (!d) return '';
+    var x = new Date(String(d).length <= 10 ? d + 'T12:00:00' : d);
+    return isNaN(x) ? String(d) : x.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  var audio = null;
+  function stopAudio() { if (audio) { try { audio.pause(); } catch (e) {} audio = null; } }
+
+  function renderResult(d) {
+    var rec = d.record || {}, t = d.testimony || {}, cx = d.cross_exam || {}, ai = d.ai_alone || {}, you = d.you || {};
+    var v = String(rec.verdict || 'UNREADABLE').toUpperCase();
+    var V = VERDICTS[v] || { label: v.replace(/_/g, ' '), cls: 'a' };
+    var asOf = fmtDate(rec.as_of);
+    var say;
+    if (v === 'RECALLED') say = '<p>A matching recall is on the federal record.</p>';
+    else if (v === 'NO_RECALL_FOUND') say = '<p>No recall found in the CPSC record as of ' + esc(asOf || 'today') + '. Check the maker\'s site too.</p>';
+    else if (v === 'OBJECTION') say = '<p>The two readers saw different model numbers. Take a closer photo of the model number and play again.</p>';
+    else say = '<p>The label was hard to read this time. Take a closer, well lit photo of the model number and play again.</p>';
+
+    var m = rec.match && typeof rec.match === 'object' ? rec.match : null;
+    var matchHTML = '';
+    if (m) {
+      var url = safeUrl(m.url), img = safeUrl(m.image);
+      matchHTML = '<div class="match' + (img ? '' : ' noimg') + '">' + (img ? '<img src="' + esc(img) + '" alt="Recalled product photo from CPSC" loading="lazy">' : '') +
+        '<div><h4>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(m.title || 'View the recall on cpsc.gov') + '</a>' : esc(m.title || 'Recall')) + '</h4>' +
+        kv([['Recall number', m.recall_number], ['Date', fmtDate(m.date)], ['Hazard', m.hazard], ['Remedy', m.remedy], ['Units', m.units],
+            ['Matched on', Array.isArray(m.matched_on) ? m.matched_on.join(', ') : m.matched_on]]) + '</div></div>';
+    } else {
+      var rel = rec.related || rec.related_recalls || [];
+      if (Array.isArray(rel) && rel.length) {
+        matchHTML = '<p>No exact match on brand and model number. Related recalls on the record:</p><ul class="related">' + rel.slice(0, 6).map(function (r) {
+          var u = safeUrl(r.url);
+          return '<li>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(r.title || u) + '</a>' : esc(r.title || '')) + (r.date ? ' <span class="muted">(' + esc(fmtDate(r.date)) + ')</span>' : '') + '</li>';
+        }).join('') + '</ul>';
+      } else {
+        matchHTML = '<p class="muted">No matching recall among the candidates checked.</p>';
+      }
+    }
+    var metaRows = [['As of', asOf], ['Candidates checked', rec.candidates_checked], ['Search query', rec.query]];
+
+    var tm = d.timings_ms || {};
+    var keys = [['read', 'Read label'], ['cross_exam', 'Cross-exam'], ['ai_alone', 'AI alone'], ['record', 'CPSC record'], ['voice', 'Host voice']];
+    var maxMs = Math.max.apply(null, keys.map(function (k) { return Number(tm[k[0]]) || 0; }).concat([Number(tm.total) || 0, 1]));
+    var tlHTML = keys.filter(function (k) { return has(tm[k[0]]); }).map(function (k) {
+      var ms = Number(tm[k[0]]) || 0;
+      return '<div class="tl-row"><span>' + k[1] + '</span><span class="bar"><span data-s="' + (ms / maxMs).toFixed(3) + '"></span></span><span class="ms">' + ms.toLocaleString() + ' ms</span></div>';
+    }).join('');
+    if (has(tm.total)) tlHTML += '<div class="tl-row"><b>Total</b><span class="bar"><span data-s="' + ((Number(tm.total) || 0) / maxMs).toFixed(3) + '"></span></span><b class="ms">' + (Number(tm.total) || 0).toLocaleString() + ' ms</b></div>';
+
+    var hasAudio = typeof d.audio_b64 === 'string' && d.audio_b64.length > 100;
+    var host = d.host_line ? '<q>' + esc(d.host_line) + '</q>' : '';
+
+    arena.innerHTML =
+      '<div class="result">' +
+        '<div class="verdict enter" data-verdict="' + esc(v) + '">' +
+          '<span class="stamp">' + esc(V.label) + '</span>' +
+          '<div class="say">' + say +
+            '<div class="host">' + (hasAudio ? '<button class="btn" type="button" id="hearBtn">Hear the host</button>' : '') + host + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="result-pods">' +
+          '<div class="rp enter" style="animation-delay:80ms"><div class="who">You</div><div class="ans">' + esc(ansLabel(you.guess || (lastPayload && lastPayload.guess))) + '</div>' + mark(you.right) + '</div>' +
+          '<div class="rp enter" style="animation-delay:150ms"><div class="who">AI alone <button class="i" type="button" data-tip="Claude Haiku 4.5 answered from memory only, with no live data. Its knowledge stops at its training cutoff.">i</button></div><div class="ans">' + esc(ansLabel(ai.answer)) + '</div>' + mark(ai.right) + (ai.reason ? '<p>' + esc(ai.reason) + '</p>' : '') + '</div>' +
+          '<div class="rp enter" style="animation-delay:220ms"><div class="who">The Record <button class="i" type="button" data-tip="Code compared the label against the live CPSC recall database. The record is the answer key for everyone else.">i</button></div><div class="ans">' + esc(V.label) + '</div><span class="mark final">Final word</span></div>' +
+        '</div>' +
+        '<div class="details">' +
+          '<div class="card enter" style="animation-delay:260ms"><h3>Testimony <button class="i" type="button" data-tip="What Claude Sonnet 4.6 read off the label, returned as structured output through the Converse tool schema.">i</button></h3>' +
+            kv([['Brand', t.brand], ['Product', t.product], ['Model number', t.model_number], ['Date code', t.date_code], ['UPC', t.upc], ['Confidence', t.confidence], ['Read by', t.read_by]]) + '</div>' +
+          '<div class="card enter" style="animation-delay:300ms"><h3>Cross-examination <button class="i" type="button" data-tip="Claude Haiku 4.5 re-read only the model number on its own. A disagreement leads to an OBJECTION instead of a ruling.">i</button></h3>' +
+            kv([['Haiku read', cx.model_number], ['Agrees with Sonnet', cx.agrees === true ? 'Yes' : (cx.agrees === false ? 'No, sees it differently' : '')], ['Read by', cx.read_by]]) + '</div>' +
+          '<div class="card wide enter" style="animation-delay:340ms"><h3>The record <button class="i" type="button" data-tip="Results from the live CPSC Recalls API on saferproducts.gov, matched on brand and model number by code.">i</button></h3>' +
+            matchHTML + '<div style="margin-top:16px">' + kv(metaRows) + '</div></div>' +
+          (tlHTML ? '<div class="card wide enter" style="animation-delay:380ms"><h3>Timeline <button class="i" type="button" data-tip="How long each step took in milliseconds. Some steps run at the same time, so they can add up to more than the total.">i</button></h3><div class="tl">' + tlHTML + '</div></div>' : '') +
+        '</div>' +
+        '<div class="result-actions"><button class="btn" type="button" id="againBtn">Play again</button>' +
+          (m && safeUrl(m.url) ? '<a class="btn ghost" href="' + esc(safeUrl(m.url)) + '" target="_blank" rel="noopener">Open the recall on cpsc.gov</a>' : '') + '</div>' +
+      '</div>';
+
+    $$('.i', arena).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'More info: ' + (b.dataset.tip || '').slice(0, 60)); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      $$('.tl-row .bar span', arena).forEach(function (s) { s.style.transform = 'scaleX(' + Math.max(0.02, Number(s.dataset.s) || 0) + ')'; });
+    }); });
+    $('#againBtn').addEventListener('click', resetPlay);
+    if (hasAudio) {
+      $('#hearBtn').addEventListener('click', function () {
+        var btn = this;
+        if (audio && !audio.paused) { audio.pause(); btn.textContent = 'Hear the host'; return; }
+        if (!audio) {
+          var src = d.audio_b64.indexOf('data:') === 0 ? d.audio_b64 : 'data:audio/mpeg;base64,' + d.audio_b64;
+          audio = new Audio(src);
+          audio.addEventListener('ended', function () { btn.textContent = 'Hear the host again'; });
+        }
+        audio.play().then(function () { btn.textContent = 'Pause the host'; }).catch(function () { btn.textContent = 'Audio is unavailable here'; });
+      });
+    }
+    arena.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* Proof */
+  function verdictPill(v) {
+    var s = String(v == null ? '' : v);
+    var u = s.toUpperCase();
+    if (v === true || u === 'RECALLED' || u === 'TRUE') return '<span class="pill r">Recalled</span>';
+    if (v === false || u === 'NOT_RECALLED' || u === 'NO_RECALL_FOUND' || u === 'NOT RECALLED' || u === 'FALSE') return '<span class="pill n">' + (u === 'NO_RECALL_FOUND' ? 'No recall found' : 'Not recalled') + '</span>';
+    if (u === 'OBJECTION' || u === 'UNREADABLE') return '<span class="pill a">' + esc(ansLabel(u)) + '</span>';
+    return s ? esc(s.replace(/_/g, ' ')) : '<span class="muted">Not run</span>';
+  }
+  api('/api/bench').then(function (b) {
+    var box = $('#bench');
+    var items = b && Array.isArray(b.items) ? b.items : [];
+    var s = (b && b.summary) || {};
+    if (!items.length && !has(s.total)) { box.innerHTML = '<div class="empty-note">Benchmark is being run. Results appear here when it finishes.</div>'; return; }
+    var total = Number(s.total) || items.length, ai = Number(s.ai_alone_right) || 0, rr = Number(s.record_right) || 0;
+    $('#proofLede').textContent = 'AI alone: ' + ai + ' of ' + total + ' right. The record: ' + rr + ' of ' + total + '.';
+    var rows = items.map(function (it) {
+      var u = safeUrl(it.recall_url);
+      return '<tr><td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' : esc(it.title)) + '</td><td>' + verdictPill(it.truth) + '</td><td>' + verdictPill(it.ai_alone) + '</td><td>' + verdictPill(it.record) + '</td></tr>';
+    }).join('');
+    box.innerHTML =
+      '<div class="proof-head">' +
+        '<div class="score-tile reveal in"><div class="n">' + ai + '<span style="font-size:.45em"> of ' + total + '</span></div><div class="l">AI alone, answering from memory</div></div>' +
+        '<div class="score-tile rec reveal in"><div class="n">' + rr + '<span style="font-size:.45em"> of ' + total + '</span></div><div class="l">The record, checked live</div></div>' +
+      '</div>' +
+      (rows ? '<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Truly recalled?</th><th scope="col">AI alone said</th><th scope="col">Record verdict</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
+      (b.run_at ? '<p class="muted" style="margin-top:14px">Run at ' + esc(fmtDate(b.run_at) || b.run_at) + '.</p>' : '');
+  }).catch(function () {
+    $('#bench').innerHTML = '<div class="empty-note">Benchmark is being run. Results appear here when it finishes.</div>';
+  });
+
+  /* Developers */
+  var origin = location.origin && location.origin !== 'null' ? location.origin : 'https://YOUR-FUNCTION-URL';
+  function setCurl(key) {
+    $('#curlCode').textContent =
+      'curl -X POST ' + origin + '/v1/check \\\n' +
+      '  -H "content-type: application/json" \\\n' +
+      '  -H "x-api-key: ' + (key || 'YOUR_API_KEY') + '" \\\n' +
+      '  -d \'{"label_text": "Anker PowerCore 10000, Model A1263"}\'';
+  }
+  setCurl();
+  $('#mcpUrl').textContent = origin + '/mcp';
+  $('#mcpCode').textContent = JSON.stringify({ mcpServers: { 'recall-or-not': { type: 'http', url: origin + '/mcp' } } }, null, 2);
+
+  function copyText(text, btn) {
+    function done() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1400); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback); else fallback();
+    function fallback() { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (b) { var el = document.getElementById(b.dataset.copy); if (el) copyText(el.textContent, b); }
+  });
+
+  $('#keyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#keyName').value.trim(), out = $('#keyOut'), btn = e.target.querySelector('button');
+    if (!name) return;
+    btn.disabled = true; btn.textContent = 'Creating';
+    api('/api/keys', { method: 'POST', body: JSON.stringify({ name: name }) }).then(function (d) {
+      var k = d && (d.api_key || d.key);
+      if (!k) throw new Error('No key came back. Try again in a moment.');
+      out.innerHTML = '<div class="keybox"><code id="newKey">' + esc(k) + '</code><button class="copy" type="button" data-copy="newKey">Copy</button></div><p class="status-line">Shown once. Save it in your password manager now.</p>';
+      $('#pgKey').value = k; setCurl(k);
+    }).catch(function (err) {
+      out.innerHTML = '<p class="status-line" role="alert">Key creation did not finish: ' + esc(err.message) + '</p>';
+    }).then(function () { btn.disabled = false; btn.textContent = 'Create key'; });
+  });
+
+  function trimLong(obj) {
+    return JSON.stringify(obj, function (k, v) { return (typeof v === 'string' && v.length > 300) ? v.slice(0, 60) + '... (' + v.length + ' characters)' : v; }, 2);
+  }
+  $('#pgSend').addEventListener('click', function () {
+    var btn = this, status = $('#pgStatus'), out = $('#pgOut');
+    var body;
+    try { body = JSON.parse($('#pgBody').value); } catch (e) { status.textContent = 'The request body needs to be valid JSON.'; return; }
+    var key = $('#pgKey').value.trim();
+    if (!key) { status.textContent = 'Create a key above or paste one to send a request.'; return; }
+    btn.disabled = true; status.textContent = 'Checking the record. This takes about 10 to 20 seconds.';
+    var t0 = performance.now();
+    fetch('/v1/check', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key }, body: JSON.stringify(body) })
+      .then(function (r) { return r.text().then(function (txt) { return { r: r, txt: txt }; }); })
+      .then(function (x) {
+        var ms = Math.round(performance.now() - t0);
+        status.textContent = 'Status ' + x.r.status + ' in ' + ms.toLocaleString() + ' ms.';
+        try { out.textContent = trimLong(JSON.parse(x.txt)); } catch (e) { out.textContent = x.txt || '(empty response)'; }
+      })
+      .catch(function () { status.textContent = 'We could not reach the API. Check your connection and try again.'; })
+      .then(function () { btn.disabled = false; });
+  });
+
+  refreshGo();
+})();
+</script>
+</body>
+</html>

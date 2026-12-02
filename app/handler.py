@@ -185,6 +185,12 @@ def resolve_input(body):
         if not preset:
             raise HttpError(404, "We could not find that preset. Please pick another one.")
         label_text = preset.get("label_text") or label_text
+        # Presets ship a photo of the printed label, so Claude Sonnet 4.6 reads the fine print with vision.
+        label_png = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "labels", f"{preset.get('id')}.png")
+        if not image and os.path.exists(label_png):
+            with open(label_png, "rb") as f:
+                image = f.read()
+            label_text = None
     if not image and not label_text:
         raise HttpError(400, "Please send a photo (image_b64), typed label text (label_text), or a preset_id.")
     return image, label_text, preset
@@ -440,6 +446,15 @@ def route(event):
             return _resp(200, _json_file("data/bench.json", {})), log
         if path == "/api/scoreboard":
             return _resp(200, get_scoreboard()), log
+        m = re.fullmatch(r"/labels/([a-z0-9-]+)\.png", path)
+        if m:
+            p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "labels", m.group(1) + ".png")
+            if os.path.exists(p):
+                with open(p, "rb") as f:
+                    h = dict(CORS)
+                    h.update({"content-type": "image/png", "cache-control": "public, max-age=3600"})
+                    return {"statusCode": 200, "headers": h, "body": base64.b64encode(f.read()).decode("ascii"),
+                            "isBase64Encoded": True}, log
         if path == "/mcp":
             return _resp(405, {"error": "This MCP server is stateless. Please POST JSON-RPC to /mcp."}), log
         raise HttpError(404, "That page does not exist. Try / or /api/health.")
@@ -450,7 +465,8 @@ def route(event):
             image, label_text, preset = resolve_input(body)
             res = run_pipeline(image, label_text, body.get("guess"), with_audio=True)
             if preset:
-                res["preset"] = {"id": preset.get("id"), "title": preset.get("title"), "image_url": preset.get("image_url")}
+                res["preset"] = {"id": preset.get("id"), "title": preset.get("title"), "image_url": preset.get("image_url"),
+                                 "label_image": f"/labels/{preset.get('id')}.png" if image else None}
             res["scoreboard"] = save_game(res)
             log.update(verdict=res["record"]["verdict"], timings=res["timings_ms"])
             return _resp(200, res), log
