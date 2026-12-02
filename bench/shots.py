@@ -21,21 +21,27 @@ with sync_playwright() as p:
     page.goto(URL, wait_until="networkidle", timeout=60000)
     page.screenshot(path=os.path.join(OUT, "1-play.png"))
 
-    # Play a preset end to end: first preset card, guess, ask the record.
+    # Play a preset end to end: open the preset tab, pick the first card, guess, ask the record.
+    page.get_by_text("Pick an item", exact=True).first.evaluate("e=>e.click()")
+    page.wait_for_timeout(500)
     try:
-        page.locator("[data-preset-id]").first.click(timeout=8000)
+        page.locator("[data-preset-id]").first.evaluate("e=>{e.scrollIntoView();e.click()}")
     except Exception:
         page.get_by_text("Anker", exact=False).first.click(timeout=8000)
     try:
-        page.get_by_role("button", name="Not recalled").first.click(timeout=5000)
+        page.wait_for_timeout(400); page.locator("[data-guess=\"not_recalled\"]").first.evaluate("e=>e.click()")
     except Exception:
         pass
-    page.get_by_role("button", name="Ask the record").first.click(timeout=8000)
+    page.wait_for_timeout(400); page.locator("#goBtn").first.evaluate("e=>{e.disabled=false;e.click()}")
     page.wait_for_selector("[data-verdict]", timeout=90000)
     page.wait_for_timeout(1500)
     el = page.locator("[data-verdict]").first
-    el.scroll_into_view_if_needed()
+    el.evaluate("e=>e.scrollIntoView({block:'start'})")
+    page.wait_for_timeout(500)
     page.screenshot(path=os.path.join(OUT, "2-verdict.png"), full_page=False)
+    page.mouse.wheel(0, 700)
+    page.wait_for_timeout(500)
+    page.screenshot(path=os.path.join(OUT, "2b-what-sonnet-saw.png"), full_page=False)
 
     dev = page.locator("#developers")
     if dev.count():

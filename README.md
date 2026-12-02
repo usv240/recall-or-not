@@ -7,6 +7,7 @@ Live app: https://no54rwhiuaavltvi3hhbdmunye0bodit.lambda-url.us-west-2.on.aws/
 | Play | Verdict | Developers |
 | --- | --- | --- |
 | ![Play a round](docs/screenshots/1-play.png) | ![The verdict](docs/screenshots/2-verdict.png) | ![API and MCP](docs/screenshots/3-developers.png) |
+| ![What Claude Sonnet 4.6 read off the label, and Haiku 4.5 cross-examining the model number](docs/screenshots/2b-what-sonnet-saw.png) | ![Mobile](docs/screenshots/4-mobile.png) | |
 
 ## What it is
 
