@@ -1,0 +1,74 @@
+[
+  {
+    "id": "anker-a1263",
+    "title": "Anker PowerCore 10000 power bank",
+    "hint": "The best-selling pocket power bank. Over a million sold.",
+    "label_text": "Anker PowerCore 10000 | Model: A1263 | 10000mAh 3.6V 36Wh | Input: 5V 2A",
+    "image_url": "https://www.cpsc.gov/s3fs-public/A1263-1.jpg",
+    "truth": "recalled",
+    "recall_url": "https://www.cpsc.gov/Recalls/2025/More-than-One-Million-Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations"
+  },
+  {
+    "id": "belkin-bpb002",
+    "title": "Belkin magnetic power bank",
+    "hint": "A slim magnetic power bank from a big accessory brand.",
+    "label_text": "Belkin BoostCharge Magnetic Wireless Power Bank 5K | Model: BPB002 | 5000mAh 3.87V 19.35Wh | SN: 35S",
+    "image_url": "https://www.cpsc.gov/s3fs-public/belkin-01.jpg",
+    "truth": "recalled",
+    "recall_url": "https://www.cpsc.gov/Recalls/2026/Belkin-Recalls-Portable-Power-Banks-and-Wireless-Charging-Stands-Due-to-Fire-and-Burn-Hazards"
+  },
+  {
+    "id": "iniu-bi-b41",
+    "title": "INIU 10,000mAh portable charger",
+    "hint": "A popular budget charger with a paw-print light.",
+    "label_text": "INIU Portable Charger 10000mAh | Model: BI-B41 | SN: 000G21 | 5V 3A 22.5W",
+    "image_url": "https://www.cpsc.gov/s3fs-public/INIUPower.png",
+    "truth": "recalled",
+    "recall_url": "https://www.cpsc.gov/Recalls/2026/INIU-Recalls-Power-Banks-Due-to-Fire-and-Burn-Hazards-Sold-on-Amazon"
+  },
+  {
+    "id": "esr-2g520",
+    "title": "ESR HaloLock wireless power bank",
+    "hint": "A magnetic power bank that snaps to the back of a phone.",
+    "label_text": "ESR HaloLock Magnetic Wireless Power Bank | Model: 2G520 | 5000mAh 3.87V 19.35Wh",
+    "image_url": "https://www.cpsc.gov/s3fs-public/HaloLock-1.jpg",
+    "truth": "recalled",
+    "recall_url": "https://www.cpsc.gov/Recalls/2025/ESR-HaloLock-Wireless-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Distributed-by-Waymeet"
+  },
+  {
+    "id": "zhorange-148012a",
+    "title": "ZHORANGE portable bassinet",
+    "hint": "Baby gear: a fold-up bassinet that packs into a handbag.",
+    "label_text": "ZHORANGE Portable Bassinet | Model No: 148012-A | Date of Manufacture: 2024.11",
+    "image_url": "https://www.cpsc.gov/s3fs-public/ZHORANGE-1.png",
+    "truth": "recalled",
+    "recall_url": "https://www.cpsc.gov/Recalls/2025/ZHORANGE-Portable-Bassinets-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard-Violation-of-Federal-Standard-for-Infant-Sleep-Products-Sold-on-Amazon-com-by-DFD-Trading"
+  },
+  {
+    "id": "anker-a1289",
+    "title": "Anker 737 Power Bank (PowerCore 24K)",
+    "hint": "Same brand as a famous recall. Different model.",
+    "label_text": "Anker 737 Power Bank (PowerCore 24K) | Model: A1289 | 24000mAh 3.6V 86.4Wh",
+    "image_url": "",
+    "truth": "not_recalled",
+    "recall_url": ""
+  },
+  {
+    "id": "apple-a2305",
+    "title": "Apple 20W USB-C power adapter",
+    "hint": "The small white charger in many backpacks.",
+    "label_text": "Apple 20W USB-C Power Adapter | Model: A2305 | Input: 100-240V 0.5A 50-60Hz | Output: 5V 3A / 9V 2.22A",
+    "image_url": "",
+    "truth": "not_recalled",
+    "recall_url": ""
+  },
+  {
+    "id": "belkin-bpb011",
+    "title": "Belkin BoostCharge 10K power bank",
+    "hint": "A Belkin power bank, but is it the one in the record?",
+    "label_text": "Belkin BoostCharge USB-C Power Bank 10K | Model: BPB011 | 10000mAh 3.7V 37Wh",
+    "image_url": "",
+    "truth": "not_recalled",
+    "recall_url": ""
+  }
+]

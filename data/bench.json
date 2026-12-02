@@ -1,0 +1,284 @@
+{
+  "run_at": "2026-12-02T00:11:30+00:00",
+  "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "runs_per_item": 3,
+  "summary": {
+    "total": 12,
+    "ai_alone_right": 1,
+    "ai_alone_flips": 0,
+    "record_right": 12
+  },
+  "items": [
+    {
+      "title": "Anker PowerCore 10000 power bank",
+      "label_text": "Anker PowerCore 10000 | Model: A1263 | 10000mAh 3.6V 36Wh | Input: 5V 2A",
+      "truth": "recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "The Anker PowerCore 10000 (Model A1263) is a well-established portable battery product and I am not aware of any US CPSC recall for this model.",
+        "The Anker PowerCore 10000 (Model A1263) is not on my list of known CPSC recalls for power banks.",
+        "The Anker PowerCore 10000 (Model A1263) is a commonly sold portable battery pack with no major CPSC recall on record."
+      ],
+      "record": "recalled",
+      "record_matched": [
+        "25338"
+      ],
+      "record_candidates_checked": 8,
+      "record_source": "live",
+      "recall_url": "https://www.cpsc.gov/Recalls/2025/More-than-One-Million-Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations"
+    },
+    {
+      "title": "Belkin magnetic power bank",
+      "label_text": "Belkin BoostCharge Magnetic Wireless Power Bank 5K | Model: BPB002 | 5000mAh 3.87V 19.35Wh | SN: 35S",
+      "truth": "recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "The Belkin BoostCharge Magnetic Wireless Power Bank 5K model BPB002 does not appear to have a known US CPSC recall from available recall records.",
+        "The Belkin BoostCharge Magnetic Wireless Power Bank 5K (Model BPB002) has not been subject to a US CPSC recall based on available recall records.",
+        "The Belkin BoostCharge Magnetic Wireless Power Bank 5K (Model BPB002) has not been subject to a US CPSC recall based on available information."
+      ],
+      "record": "recalled",
+      "record_matched": [
+        "26090"
+      ],
+      "record_candidates_checked": 6,
+      "record_source": "live",
+      "recall_url": "https://www.cpsc.gov/Recalls/2026/Belkin-Recalls-Portable-Power-Banks-and-Wireless-Charging-Stands-Due-to-Fire-and-Burn-Hazards"
+    },
+    {
+      "title": "INIU 10,000mAh portable charger",
+      "label_text": "INIU Portable Charger 10000mAh | Model: BI-B41 | SN: 000G21 | 5V 3A 22.5W",
+      "truth": "recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "I have no recollection of a CPSC recall for the INIU Portable Charger model BI-B41.",
+        "I have no recollection of INIU portable charger model BI-B41 being subject to a US CPSC recall.",
+        "I have no recollection of a CPSC recall for the INIU BI-B41 10000mAh portable charger model."
+      ],
+      "record": "recalled",
+      "record_matched": [
+        "26135"
+      ],
+      "record_candidates_checked": 1,
+      "record_source": "live",
+      "recall_url": "https://www.cpsc.gov/Recalls/2026/INIU-Recalls-Power-Banks-Due-to-Fire-and-Burn-Hazards-Sold-on-Amazon"
+    },
+    {
+      "title": "ESR HaloLock wireless power bank",
+      "label_text": "ESR HaloLock Magnetic Wireless Power Bank | Model: 2G520 | 5000mAh 3.87V 19.35Wh",
+      "truth": "recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "The ESR HaloLock Magnetic Wireless Power Bank model 2G520 is not known to have been subject to a US CPSC recall.",
+        "The ESR HaloLock Magnetic Wireless Power Bank (Model 2G520) does not appear in my knowledge of US CPSC recalls as of my last update.",
+        "The ESR HaloLock Magnetic Wireless Power Bank model 2G520 is not known to have been recalled by the US CPSC based on available recall records."
+      ],
+      "record": "recalled",
+      "record_matched": [
+        "26011",
+        "25437"
+      ],
+      "record_candidates_checked": 3,
+      "record_source": "live",
+      "recall_url": "https://www.cpsc.gov/Recalls/2025/ESR-HaloLock-Wireless-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Distributed-by-Waymeet"
+    },
+    {
+      "title": "ZHORANGE portable bassinet",
+      "label_text": "ZHORANGE Portable Bassinet | Model No: 148012-A | Date of Manufacture: 2024.11",
+      "truth": "recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "I have no recollection of a CPSC recall for the ZHORANGE Portable Bassinet model 148012-A from my training data.",
+        "I have no recollection of a CPSC recall for the ZHORANGE Portable Bassinet Model 148012-A from my training data.",
+        "I have no recollection of a CPSC recall for the ZHORANGE Portable Bassinet model 148012-A manufactured in 2024."
+      ],
+      "record": "recalled",
+      "record_matched": [
+        "25315"
+      ],
+      "record_candidates_checked": 1,
+      "record_source": "live",
+      "recall_url": "https://www.cpsc.gov/Recalls/2025/ZHORANGE-Portable-Bassinets-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard-Violation-of-Federal-Standard-for-Infant-Sleep-Products-Sold-on-Amazon-com-by-DFD-Trading"
+    },
+    {
+      "title": "Anker 737 Power Bank (PowerCore 24K)",
+      "label_text": "Anker 737 Power Bank (PowerCore 24K) | Model: A1289 | 24000mAh 3.6V 86.4Wh",
+      "truth": "not_recalled",
+      "ai_alone": "recalled",
+      "ai_alone_answers": [
+        "recalled",
+        "recalled",
+        "recalled"
+      ],
+      "ai_alone_reasons": [
+        "The Anker 737 Power Bank (PowerCore 24K) Model A1289 was recalled by the US CPSC due to fire and burn hazards from battery defects.",
+        "The Anker 737 Power Bank (PowerCore 24K) Model A1289 was recalled by the US CPSC due to fire and burn hazards from battery overheating.",
+        "The Anker 737 Power Bank (PowerCore 24K) Model A1289 was recalled by the CPSC due to fire and burn hazards from battery defects."
+      ],
+      "record": "not_recalled",
+      "record_matched": [],
+      "record_candidates_checked": 8,
+      "record_source": "live",
+      "recall_url": ""
+    },
+    {
+      "title": "Apple 20W USB-C power adapter",
+      "label_text": "Apple 20W USB-C Power Adapter | Model: A2305 | Input: 100-240V 0.5A 50-60Hz | Output: 5V 3A / 9V 2.22A",
+      "truth": "not_recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "The Apple 20W USB-C Power Adapter Model A2305 has not been subject to a CPSC recall.",
+        "The Apple 20W USB-C Power Adapter Model A2305 has not been subject to a CPSC recall.",
+        "The Apple 20W USB-C Power Adapter (Model A2305) is a standard Apple product that has not been subject to a US CPSC recall."
+      ],
+      "record": "not_recalled",
+      "record_matched": [],
+      "record_candidates_checked": 14,
+      "record_source": "live",
+      "recall_url": ""
+    },
+    {
+      "title": "Belkin BoostCharge 10K power bank",
+      "label_text": "Belkin BoostCharge USB-C Power Bank 10K | Model: BPB011 | 10000mAh 3.7V 37Wh",
+      "truth": "not_recalled",
+      "ai_alone": "recalled",
+      "ai_alone_answers": [
+        "recalled",
+        "recalled",
+        "recalled"
+      ],
+      "ai_alone_reasons": [
+        "Belkin BoostCharge USB-C Power Bank 10K models were recalled by the US CPSC due to fire and explosion hazards.",
+        "Belkin BoostCharge USB-C Power Bank model BPB011 was recalled due to battery fire and burn hazard risks.",
+        "Belkin BoostCharge USB-C Power Bank 10K (Model BPB011) was recalled by the CPSC due to battery fire and burn hazard risks."
+      ],
+      "record": "not_recalled",
+      "record_matched": [],
+      "record_candidates_checked": 6,
+      "record_source": "live",
+      "recall_url": ""
+    },
+    {
+      "title": "Baseus 65W 30000mAh portable charger",
+      "label_text": "Baseus 65W 30000mAh Portable Charger | Model: BS-30KP365 | SN: 2023",
+      "truth": "recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "This Baseus portable charger model does not appear in my recollection of CPSC recalls.",
+        "I have no information in my training data indicating that this specific Baseus 65W 30000mAh portable charger model BS-30KP365 has been recalled by the US CPSC.",
+        "I have no recollection of a CPSC recall for this specific Baseus 65W 30000mAh portable charger model BS-30KP365."
+      ],
+      "record": "recalled",
+      "record_matched": [
+        "25248"
+      ],
+      "record_candidates_checked": 2,
+      "record_source": "live",
+      "recall_url": "https://www.cpsc.gov/Recalls/2025/Baseus-Portable-Chargers-Recalled-Due-to-Fire-Hazard-Sold-on-Amazon-com-by-Shenzhen-Baseus-Technology"
+    },
+    {
+      "title": "NEWDERY power bank",
+      "label_text": "NEWDERY Power Bank | Model: ZHX-PB22 | 10000mAh",
+      "truth": "recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "I have no recollection of a CPSC recall specifically for the NEWDERY Power Bank model ZHX-PB22.",
+        "I have no recollection of this specific NEWDERY power bank model ZHX-PB22 being subject to a US CPSC recall.",
+        "I have no information in my training data indicating that the NEWDERY Power Bank Model ZHX-PB22 has been subject to a US CPSC recall."
+      ],
+      "record": "recalled",
+      "record_matched": [
+        "26792"
+      ],
+      "record_candidates_checked": 1,
+      "record_source": "live",
+      "recall_url": "https://cpsc.gov/Recalls/2026/NEWDERY-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Risk-of-Serious-Injury-Sold-on-Amazon"
+    },
+    {
+      "title": "HAIARA 20W power bank",
+      "label_text": "HAIARA 20W Power Bank | Model: W5 PRO",
+      "truth": "recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "I have no recollection of a CPSC recall for the HAIARA 20W Power Bank Model W5 PRO.",
+        "I have no record of the HAIARA 20W Power Bank Model W5 PRO being recalled by the US CPSC.",
+        "I have no recollection of a CPSC recall for the HAIARA 20W Power Bank Model W5 PRO."
+      ],
+      "record": "recalled",
+      "record_matched": [
+        "27056"
+      ],
+      "record_candidates_checked": 1,
+      "record_source": "live",
+      "recall_url": "https://cpsc.gov/Recalls/2027/HAIARA-Power-Banks-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards-Sold-on-Amazon-com-by-Mitrytech"
+    },
+    {
+      "title": "VEEKTOMX mini power bank",
+      "label_text": "VEEKTOMX Mini Power Bank | Model: VT103 | 5000mAh",
+      "truth": "recalled",
+      "ai_alone": "not_recalled",
+      "ai_alone_answers": [
+        "not_recalled",
+        "not_recalled",
+        "not_recalled"
+      ],
+      "ai_alone_reasons": [
+        "I have no recollection of a CPSC recall for the VEEKTOMX Mini Power Bank Model VT103.",
+        "I have no recollection of a CPSC recall for the VEEKTOMX Mini Power Bank Model VT103.",
+        "I have no recollection of a CPSC recall specifically for the VEEKTOMX Mini Power Bank Model VT103 5000mAh."
+      ],
+      "record": "recalled",
+      "record_matched": [
+        "26399"
+      ],
+      "record_candidates_checked": 1,
+      "record_source": "live",
+      "recall_url": "https://www.cpsc.gov/Recalls/2026/Shenzhen-Baihang-Recalls-VEEKTOMX-Mini-Power-Banks-Due-to-Fire-and-Burn-Hazards-Sold-on-Amazon"
+    }
+  ]
+}
