@@ -239,7 +239,7 @@ textarea:focus, input:focus { border-color: var(--focus); outline: none; }
 .preset:active { transform: scale(0.98); }
 .preset[aria-pressed="true"] { border-color: var(--gold); }
 .preset .ph { aspect-ratio: 4 / 3; background: #23365A; display: grid; place-items: center; overflow: hidden; }
-.preset .ph img { width: 100%; height: 100%; object-fit: cover; }
+.preset .ph img { width: 100%; height: 100%; object-fit: contain; background: #F4F1E8; }
 .preset .ph span { font-weight: 900; font-stretch: 70%; font-size: 30px; text-transform: uppercase; color: var(--stage-muted); padding: 8px; text-align: center; line-height: 1; }
 .preset .tx { padding: 12px 14px 14px; }
 .preset .tx b { display: block; font-size: 16px; line-height: 1.25; }
@@ -314,6 +314,10 @@ dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; ma
 dl.kv dt { color: var(--stage-muted); font-weight: 600; }
 dl.kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .match { display: grid; grid-template-columns: 160px 1fr; gap: 20px; }
+.saw { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+.saw.noimg { grid-template-columns: 1fr; }
+.saw img { width: 100%; max-height: 420px; object-fit: contain; background: var(--bg); border-radius: 4px; }
+@media (max-width: 760px) { .saw { grid-template-columns: 1fr; } }
 .match.noimg { grid-template-columns: 1fr; }
 #arena, #play, section { scroll-margin-top: 72px; }
 .match img { width: 160px; height: 160px; object-fit: cover; border-radius: 4px; background: var(--bg); }
@@ -614,6 +618,10 @@ footer a { color: var(--stage-ink); }
         <p class="lede">Two Claude models read. Code decides. Polly announces.</p>
       </div>
       <button class="i" type="button" data-tip="One AWS Lambda function runs the whole pipeline. Models never issue the verdict; they only extract text from the label.">i</button>
+    </div>
+    <div class="cutoff reveal" style="margin:0 0 clamp(28px,4vw,48px)">
+      <p style="max-width:44ch">The best use of a model is what it does best. Claude reads fine print perfectly. No model can remember a recall announced after its training. So the model reads, and the live record decides.</p>
+      <button class="i" type="button" style="color:inherit" data-tip="Reading a label is a vision and extraction task, where Claude excels. Knowing about yesterday's recall is a freshness task, which only a live database can answer.">i</button>
     </div>
     <ol class="flow reveal" aria-label="The pipeline">
       <li><div class="node"><div class="node-top"><b>Photo</b><button class="i" type="button" data-tip="The browser shrinks the photo to at most 1280 pixels as a JPEG and sends it as base64 to the Lambda Function URL.">i</button></div><p>You snap the label or type it in.</p></div></li>
@@ -1019,7 +1027,7 @@ footer a { color: var(--stage-ink); }
       presetsLoaded = true;
       if (!list.length) { box.innerHTML = '<p class="muted">Ready-made items are on their way. Try a photo or type a label meanwhile.</p>'; return; }
       box.innerHTML = list.map(function (p) {
-        var img = safeUrl(p.image_url);
+        var img = safeUrl(p.label_image || p.image_url);
         var short = String(p.title || 'Item').split(/\s+/).slice(0, 2).join(' ');
         return '<button class="preset" type="button" aria-pressed="false" data-preset-id="' + esc(p.id) + '" data-title="' + esc(p.title) + '">' +
           '<span class="ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span>' + esc(short) + '</span>') + '</span>' +
@@ -1206,6 +1214,9 @@ footer a { color: var(--stage-ink); }
     }).join('');
     if (has(tm.total)) tlHTML += '<div class="tl-row"><b>Total</b><span class="bar"><span data-s="' + ((Number(tm.total) || 0) / maxMs).toFixed(3) + '"></span></span><b class="ms">' + (Number(tm.total) || 0).toLocaleString() + ' ms</b></div>';
 
+    var labelImg = '';
+    if (d.preset && d.preset.label_image) labelImg = safeUrl(d.preset.label_image);
+    else if (lastPayload && lastPayload.image_b64) labelImg = 'data:image/jpeg;base64,' + lastPayload.image_b64;
     var hasAudio = typeof d.audio_b64 === 'string' && d.audio_b64.length > 100;
     var host = d.host_line ? '<q>' + esc(d.host_line) + '</q>' : '';
 
@@ -1223,8 +1234,9 @@ footer a { color: var(--stage-ink); }
           '<div class="rp enter" style="animation-delay:220ms"><div class="who">The Record <button class="i" type="button" data-tip="Code compared the label against the live CPSC recall database. The record is the answer key for everyone else.">i</button></div><div class="ans">' + esc(V.label) + '</div><span class="mark final">Final word</span></div>' +
         '</div>' +
         '<div class="details">' +
-          '<div class="card enter" style="animation-delay:260ms"><h3>Testimony <button class="i" type="button" data-tip="What Claude Sonnet 4.6 read off the label, returned as structured output through the Converse tool schema.">i</button></h3>' +
-            kv([['Brand', t.brand], ['Product', t.product], ['Model number', t.model_number], ['Date code', t.date_code], ['UPC', t.upc], ['Confidence', t.confidence], ['Read by', t.read_by]]) + '</div>' +
+          '<div class="card wide enter" style="animation-delay:260ms"><h3>What Sonnet saw <button class="i" type="button" data-tip="Claude Sonnet 4.6 read this label image with vision and returned these fields as structured output through the Converse tool schema.">i</button></h3>' +
+            '<div class="saw' + (labelImg ? '' : ' noimg') + '">' + (labelImg ? '<img src="' + esc(labelImg) + '" alt="The label Claude Sonnet 4.6 read">' : '') +
+            kv([['Brand', t.brand], ['Product', t.product], ['Model number', t.model_number], ['Date code', t.date_code], ['UPC', t.upc], ['Confidence', t.confidence], ['Read by', t.read_by]]) + '</div></div>' +
           '<div class="card enter" style="animation-delay:300ms"><h3>Cross-examination <button class="i" type="button" data-tip="Claude Haiku 4.5 re-read only the model number on its own. A disagreement leads to an OBJECTION instead of a ruling.">i</button></h3>' +
             kv([['Haiku read', cx.model_number], ['Agrees with Sonnet', cx.agrees === true ? 'Yes' : (cx.agrees === false ? 'No, sees it differently' : '')], ['Read by', cx.read_by]]) + '</div>' +
           '<div class="card wide enter" style="animation-delay:340ms"><h3>The record <button class="i" type="button" data-tip="Results from the live CPSC Recalls API on saferproducts.gov, matched on brand and model number by code.">i</button></h3>' +
@@ -1270,15 +1282,15 @@ footer a { color: var(--stage-ink); }
     var s = (b && b.summary) || {};
     if (!items.length && !has(s.total)) { box.innerHTML = '<div class="empty-note">Benchmark is being run. Results appear here when it finishes.</div>'; return; }
     var total = Number(s.total) || items.length, ai = Number(s.ai_alone_right) || 0, rr = Number(s.record_right) || 0;
-    $('#proofLede').textContent = 'AI alone: ' + ai + ' of ' + total + ' right. The record: ' + rr + ' of ' + total + '.';
+    $('#proofLede').textContent = 'AI from memory: ' + ai + ' of ' + total + ' right. Model reads + live record: ' + rr + ' of ' + total + '.';
     var rows = items.map(function (it) {
       var u = safeUrl(it.recall_url);
       return '<tr><td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' : esc(it.title)) + '</td><td>' + verdictPill(it.truth) + '</td><td>' + verdictPill(it.ai_alone) + '</td><td>' + verdictPill(it.record) + '</td></tr>';
     }).join('');
     box.innerHTML =
       '<div class="proof-head">' +
-        '<div class="score-tile reveal in"><div class="n">' + ai + '<span style="font-size:.45em"> of ' + total + '</span></div><div class="l">AI alone, answering from memory</div></div>' +
-        '<div class="score-tile rec reveal in"><div class="n">' + rr + '<span style="font-size:.45em"> of ' + total + '</span></div><div class="l">The record, checked live</div></div>' +
+        '<div class="score-tile reveal in"><div class="n">' + ai + '<span style="font-size:.45em"> of ' + total + '</span></div><div class="l">AI from memory</div></div>' +
+        '<div class="score-tile rec reveal in"><div class="n">' + rr + '<span style="font-size:.45em"> of ' + total + '</span></div><div class="l">Model reads + live record</div></div>' +
       '</div>' +
       (rows ? '<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Truly recalled?</th><th scope="col">AI alone said</th><th scope="col">Record verdict</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
       (b.run_at ? '<p class="muted" style="margin-top:14px">Run at ' + esc(fmtDate(b.run_at) || b.run_at) + '.</p>' : '');

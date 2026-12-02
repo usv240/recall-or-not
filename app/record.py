@@ -97,6 +97,18 @@ def _brand_match(brand, r):
     return re.search(r"(?<![a-z0-9])" + re.escape(b) + r"(?![a-z0-9])", hay) is not None
 
 
+def _maker_match(brand, r):
+    """Stricter test for 'related recalls': the brand must be the maker, or lead a product name or the title."""
+    b = (brand or "").lower().strip()
+    if not b:
+        return False
+    pat = r"(?<![a-z0-9])" + re.escape(b) + r"(?![a-z0-9])"
+    if re.search(pat, _names(r.get("Manufacturers")).lower()):
+        return True
+    heads = [str(r.get("Title") or "")] + [str((p or {}).get("Name") or "") for p in (r.get("Products") or [])]
+    return any(re.match(r"\s*" + pat, h.lower()) for h in heads)
+
+
 def _model_variants(model):
     n = normalize(model)
     out = [n] if n else []
@@ -205,7 +217,8 @@ def lookup(brand, model, product=None, as_of=None):
     for r in sorted(recalls, key=lambda x: str(x.get("RecallDate") or ""), reverse=True):
         if not _brand_match(brand, r):
             continue
-        related.append(r)
+        if _maker_match(brand, r):
+            related.append(r)
         if rec["verdict"] == "UNREADABLE" or rec["match"]:
             continue
         hit = _model_match(model, recall_text(r))
