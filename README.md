@@ -1,5 +1,7 @@
 # Recall or Not?
 
+**Demo video (49 s, narrated):** https://github.com/usv240/recall-or-not/blob/main/docs/demo.mp4
+
 **Empty your pockets. Beat the AI. The federal record has the final word.**
 
 Live app: https://no54rwhiuaavltvi3hhbdmunye0bodit.lambda-url.us-west-2.on.aws/
