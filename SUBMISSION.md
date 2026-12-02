@@ -12,6 +12,8 @@ Title options:
 
 Live app: https://no54rwhiuaavltvi3hhbdmunye0bodit.lambda-url.us-west-2.on.aws/ | Code: https://github.com/usv240/recall-or-not | Video: https://youtu.be/eaY0og7Gt9k
 
+Why me: I have spent this year building product-recall tools, for secondhand baby gear and for recall refunds. Every time, the hardest part was the same: people never hear about a recall, and an AI asked from memory sounds just as sure when it is wrong. Today I wanted the fun version that anyone at re:Invent can play with the power bank in their bag.
+
 ## What I built and the problem it solves
 
 Recall or Not? is a game show for the things in your pocket. Photograph the label on a power bank, earbuds, a charger or baby gear and answer one question: recalled or not?

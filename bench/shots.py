@@ -36,7 +36,7 @@ with sync_playwright() as p:
     page.wait_for_selector("[data-verdict]", timeout=90000)
     page.wait_for_timeout(1500)
     el = page.locator("[data-verdict]").first
-    el.evaluate("e=>e.scrollIntoView({block:'start'})")
+    el.evaluate("e=>{e.scrollIntoView({block:'start'});window.scrollBy(0,-110)}")
     page.wait_for_timeout(500)
     page.screenshot(path=os.path.join(OUT, "2-verdict.png"), full_page=False)
     page.mouse.wheel(0, 700)
