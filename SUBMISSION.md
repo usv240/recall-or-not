@@ -10,7 +10,7 @@ Title options:
 
 **Asked from memory, AI got 1 of 12 real recalls right. Recall or Not? got 12 of 12** by letting Claude Sonnet 4.6 on Amazon Bedrock read the label and the live US CPSC recall database decide.
 
-Live app: https://no54rwhiuaavltvi3hhbdmunye0bodit.lambda-url.us-west-2.on.aws/ | Code: https://github.com/usv240/recall-or-not | Video: https://github.com/usv240/recall-or-not/blob/main/docs/demo.mp4
+Live app: https://no54rwhiuaavltvi3hhbdmunye0bodit.lambda-url.us-west-2.on.aws/ | Code: https://github.com/usv240/recall-or-not | Video: https://youtu.be/eaY0og7Gt9k
 
 ## What I built and the problem it solves
 

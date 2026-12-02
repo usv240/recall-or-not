@@ -1,6 +1,6 @@
 # Recall or Not?
 
-**Demo video (49 s, narrated):** https://github.com/usv240/recall-or-not/blob/main/docs/demo.mp4
+**Demo video (49 s, narrated):** https://youtu.be/eaY0og7Gt9k
 
 **Empty your pockets. Beat the AI. The federal record has the final word.**
 
