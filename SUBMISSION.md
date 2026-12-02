@@ -18,9 +18,9 @@ Why it matters:
 
 - Anker recalled more than 1 million power banks in June 2025 for fire and burn hazards. ([CPSC](https://www.cpsc.gov/Recalls))
 - Consumer Reports found banned or recalled children's products for sale on all four online marketplaces it checked in 2026. ([Consumer Reports](https://www.consumerreports.org/babies-kids/how-to-avoid-unsafe-used-baby-gear-when-shopping-online-a7805010094/))
-- Kids In Danger found that only 22% of recalled children's products in 2022 reports were returned, replaced or repaired. ([6abc](https://6abc.com/post/kids-in-danger-recall-report-children-product-safety/15296263/))
+- Kids In Danger reported that 22% of recalled children's products were returned, replaced or repaired (2022 recalls). ([6abc](https://6abc.com/post/kids-in-danger-recall-report-children-product-safety/15296263/))
 
-The insight, and my answer to "the best use of a model takes it": use a model for what it does best. Claude reads fine print on a tiny label perfectly. No model can remember a recall announced after its training cutoff. So the model reads, and the live record decides.
+The insight, and my answer to "the best use of a model takes it": use a model for what it does best. Claude reads fine print on a tiny label accurately, and Haiku double-checks the model number. Recalls announced after a model's training cutoff live only in the record. So the model reads, and the live record decides.
 
 ## How I built it
 
@@ -28,7 +28,7 @@ The insight, and my answer to "the best use of a model takes it": use a model fo
 
 - **Claude Sonnet 4.6** (`us.anthropic.claude-sonnet-4-6`) reads the label photo into structured output (brand, product, model number, date code) through a Converse API tool schema.
 - **Claude Haiku 4.5** (`us.anthropic.claude-haiku-4-5-20251001-v1:0`) cross-examines the photo, reading only the model number. If the two readings differ, the host calls "OBJECTION" and asks for a close-up. Haiku also plays the AI alone contestant, answering from memory with no live data.
-- **Code, not a model, makes the call.** The Lambda searches the live CPSC recall record and matches brand plus model number in code.
+- **Code makes the call.** The Lambda searches the live CPSC recall record and matches brand plus model number in code.
 - **Failover:** on throttling or an error, calls move to `global.anthropic.claude-sonnet-4-6`, then Haiku 4.5.
 
 Why each model: Sonnet 4.6 for the hardest job, small print at an angle on a real label. Haiku 4.5 as an independent second reader because it is fast and cheap enough to run on every round, and as the AI alone because a fast model answering from memory is what many apps ship today.
@@ -46,11 +46,11 @@ The reusable pattern is one line: **the model reads, the record decides.** It wo
 
 ## The proof
 
-On 12 real products (9 recalled in 2025 and 2026, 3 with no recall), asked 3 times each: **AI alone: 1 of 12 right. The record: 12 of 12.** The AI alone said "not recalled" for all 9 recalls, every time, and it called 2 unrecalled products recalled. Recompute with `python bench/run_bench.py`; results in `data/bench.json`.
+On 12 real products (9 recalled in 2025 and 2026, 3 with no recall), asked 3 times each: **AI alone: 1 of 12 right. The record: 12 of 12.** The AI alone said "not recalled" for all 9 recalls, every time, and it called 2 unrecalled products recalled. Recompute with `python bench/run_bench.py`; results in `data/bench.json`. Live rounds call the model fresh each time, so a single round can differ from the bench run.
 
 ## What I learned
 
-The AI alone never wavered. Across 3 runs per product it gave the same answer every time, including on all 9 recalls it missed. Its confidence looked identical whether it was right or wrong, so a steady answer is not a correct one. That is why the record, not the model, makes the call.
+The AI alone gave the same answer in all 3 bench runs for every product, including all 9 recalls it missed. Its confidence looked identical whether it was right or wrong, so the live record makes the call and the model does the reading.
 
 ## What I would build next
 

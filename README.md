@@ -141,7 +141,7 @@ python infra/deploy.py
 
 ## Safety
 
-The app never says "safe". When no match is found, the verdict reads: "No recall found in the CPSC record as of <date>. Check the maker's site." When the two label readings disagree on the model number, it asks for a close-up instead of ruling.
+The verdict reads "No recall found in the CPSC record as of <date>", with a link to check the maker's site. When no match is found, the verdict reads: "No recall found in the CPSC record as of <date>. Check the maker's site." When the two label readings disagree on the model number, it asks for a close-up instead of ruling.
 
 ## References
 
