@@ -15,6 +15,15 @@ _CACHE_TTL = 3600
 _STOP = {"the", "and", "with", "for", "power", "bank", "banks", "model", "of", "a", "an", "in", "by", "new", "pro", "mini"}
 
 
+def pt_today():
+    """Date in US Pacific time (the event's local date); falls back to UTC-8."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    except Exception:
+        return (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=8)).date()
+
+
 def normalize(s):
     return re.sub(r"[\s\-_./]+", "", str(s or "").upper())
 
@@ -181,7 +190,7 @@ def gather(brand, product, model):
 
 def lookup(brand, model, product=None, as_of=None):
     """Decide the record verdict in code. Returns the contract "record" dict."""
-    as_of = as_of or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    as_of = as_of or pt_today().isoformat()
     rec = {"verdict": "NO_RECALL_FOUND", "as_of": as_of, "match": None, "candidates_checked": 0,
            "query": brand or product or "", "source": "live", "related_recalls": []}
     if not normalize(model):

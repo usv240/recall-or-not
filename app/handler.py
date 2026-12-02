@@ -80,7 +80,7 @@ def _body(event):
 
 
 def _today():
-    return datetime.datetime.now(datetime.timezone.utc).date()
+    return record.pt_today()
 
 
 def _pretty_date(iso):
