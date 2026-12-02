@@ -40,7 +40,7 @@ Why each model: Sonnet 4.6 for the hardest job, small print at an angle on a rea
 - **Amazon Polly** generative voice Matthew is the host.
 - **AWS X-Ray** and **Amazon CloudWatch** trace and log every round.
 
-**Break it on purpose.** Two switches in the game knock out the main Bedrock model or take the live recall feed offline, live. Calls fail over to `global.anthropic.claude-sonnet-4-6` through a cross-Region inference profile, and the record answers from a cached CPSC snapshot. With both switched off, the Anker round still returned RECALLED in under 6 seconds, and the result shows which model answered each step.
+**Break it on purpose.** Two switches in the game knock out the main Bedrock model or take the live recall feed offline, live. Calls fail over to `global.anthropic.claude-sonnet-4-6` through a cross-Region inference profile, and the record answers from a cached CPSC snapshot. With both knocked out at once, the Anker round still returned RECALLED in under 6 seconds, and the result shows which model answered each step.
 
 **Observability and scale.** Each round writes one CloudWatch Embedded Metric Format line, so latency per step, failovers, cached answers and AI alone accuracy become custom metrics on a `recall-or-not` dashboard next to Lambda errors, throttles and p95 duration. AWS X-Ray traces every call. Lambda and DynamoDB on demand scale per request.
 
