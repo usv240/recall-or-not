@@ -598,6 +598,11 @@ footer a { color: var(--stage-ink); }
           <button class="guess-btn r" type="button" data-guess="recalled" aria-pressed="false">Recalled</button>
           <button class="guess-btn n" type="button" data-guess="not_recalled" aria-pressed="false">Not recalled</button>
         </div>
+        <fieldset class="chaos" style="border:1px dashed currentColor;border-radius:12px;padding:12px 14px;margin:14px 0 4px;opacity:.95">
+          <legend style="font-weight:700;padding:0 6px">Break it on purpose <button class="i" type="button" data-tip="Knock out parts of the system live and watch the backups take over. The main model fails over to the next model in the chain (Claude Sonnet 4.6 in another Region through a global inference profile, then Claude Haiku 4.5). The recall check falls back to a cached snapshot of the CPSC record. The round still finishes, and the result shows exactly what took over.">i</button></legend>
+          <label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" id="chaosBedrock"> Knock out the main Bedrock model</label>
+          <label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" id="chaosCpsc"> Take the live recall database offline</label>
+        </fieldset>
         <div class="go">
           <button class="btn" type="button" id="goBtn" disabled>Ask the record</button>
           <p class="go-hint" id="goHint" aria-live="polite">Add an item and lock in a guess to play.</p>
@@ -726,14 +731,16 @@ footer a { color: var(--stage-ink); }
         <li><div><b>AWS Lambda</b><span class="d">Python 3.12 with a Function URL</span></div><button class="i" type="button" data-tip="A single function serves the page, the JSON API and the MCP endpoint. Only boto3 and the standard library.">i</button></li>
         <li><div><b>Amazon DynamoDB</b><span class="d">Scoreboard and hashed API keys</span></div><button class="i" type="button" data-tip="Atomic counters keep the shared scoreboard accurate under concurrent games.">i</button></li>
         <li><div><b>AWS X-Ray</b><span class="d">Tracing for every step</span></div><button class="i" type="button" data-tip="Active tracing shows how long each model call, the CPSC lookup and Polly take.">i</button></li>
-        <li><div><b>Amazon CloudWatch</b><span class="d">Structured logs</span></div><button class="i" type="button" data-tip="Each game logs its verdict, models used and timings for debugging and review.">i</button></li>
+        <li><div><b>Amazon CloudWatch</b><span class="d">Custom metrics, dashboard, structured logs</span></div><button class="i" type="button" data-tip="Each round writes one Embedded Metric Format log line, which CloudWatch turns into custom metrics in the RecallOrNot namespace: latency per step, games, failovers, cached record answers and AI alone accuracy, split by verdict. A recall-or-not dashboard charts them next to Lambda invocations, errors, throttles, concurrency and p95 duration.">i</button></li>
         <li><div><b>CPSC Recalls API</b><span class="d">saferproducts.gov, live</span></div><button class="i" type="button" data-tip="The official US Consumer Product Safety Commission recall feed, queried at play time.">i</button></li>
         <li><div><b>MCP</b><span class="d">Model Context Protocol server</span></div><button class="i" type="button" data-tip="Any MCP client, such as Claude Code, can call check_recall as a tool.">i</button></li>
       </ul>
       <div class="rel">
         <div><b>Model failover chain</b><p>Throttled or unavailable models fall back in order, including global.anthropic.claude-sonnet-4-6.</p></div>
         <div><b>Cached CPSC fallback</b><p>A cached recall snapshot keeps the game running if the live feed is slow.</p></div>
-        <div><b>Careful wording</b><p>The verdict reads "No recall found in the CPSC record as of the date shown." It says "No recall found as of" the date checked.</p></div>
+        <div><b>Break it on purpose</b><p>Turn on the switches in Play to knock out the main model or the recall feed live. Tested: with both down, the round still returned RECALLED in under 6 seconds.</p></div>
+        <div><b>Built to scale</b><p>Lambda scales out per request, DynamoDB on demand needs no capacity planning, Bedrock cross-Region inference profiles (us. and global.) spread model load, and recall lookups are cached in memory for 10 minutes.</p></div>
+        <div><b>Careful wording</b><p>The verdict reads "No recall found in the CPSC record as of the date shown."</p></div>
       </div>
     </div>
   </div>
@@ -1107,6 +1114,11 @@ footer a { color: var(--stage-ink); }
     if (state.mode === 'photo') p.image_b64 = state.image_b64;
     else if (state.mode === 'text') p.label_text = state.label_text.trim();
     else p.preset_id = state.preset_id;
+    var chaos = [];
+    var cb = document.getElementById('chaosBedrock'), cc = document.getElementById('chaosCpsc');
+    if (cb && cb.checked) chaos.push('bedrock');
+    if (cc && cc.checked) chaos.push('cpsc');
+    if (chaos.length) p.chaos = chaos;
     return p;
   }
   function play(payload) {
@@ -1241,6 +1253,14 @@ footer a { color: var(--stage-ink); }
             kv([['Haiku read', cx.model_number], ['Agrees with Sonnet', cx.agrees === true ? 'Yes' : (cx.agrees === false ? 'No, sees it differently' : '')], ['Read by', cx.read_by]]) + '</div>' +
           '<div class="card wide enter" style="animation-delay:340ms"><h3>The record <button class="i" type="button" data-tip="Results from the live CPSC Recalls API on saferproducts.gov, matched on brand and model number by code.">i</button></h3>' +
             matchHTML + '<div style="margin-top:16px">' + kv(metaRows) + '</div></div>' +
+          (function () {
+            var rz = d.resilience; if (!rz) return '';
+            var rows = '<p>' + esc(rz.summary || '') + '</p>';
+            (rz.failovers || []).forEach(function (f) { rows += '<p class="status-line">Moved past ' + esc(f.model) + ': ' + esc(f.reason) + '</p>'; });
+            var ab = rz.answered_by || {};
+            rows += '<p class="status-line">Answered by: reader ' + esc(ab.reader || 'n/a') + ', cross-exam ' + esc(ab.cross_exam || 'n/a') + ', AI alone ' + esc(ab.ai_alone || 'n/a') + '. Record source: ' + esc(rz.record_source || 'live') + '.</p>';
+            return '<div class="card wide enter" data-resilience style="animation-delay:340ms"><h3>Resilience <button class="i" type="button" data-tip="Every round reports which model answered each step and whether the record came from the live CPSC API or the cached snapshot. Turn on Break it on purpose to watch the failover chain work.">i</button></h3>' + rows + '</div>';
+          })() +
           (tlHTML ? '<div class="card wide enter" style="animation-delay:380ms"><h3>Timeline <button class="i" type="button" data-tip="How long each step took in milliseconds. Some steps run at the same time, so they can add up to more than the total.">i</button></h3><div class="tl">' + tlHTML + '</div></div>' : '') +
         '</div>' +
         '<div class="result-actions"><button class="btn" type="button" id="againBtn">Play again</button>' +

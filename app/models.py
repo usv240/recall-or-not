@@ -38,11 +38,17 @@ def _chain(primary):
     return out
 
 
+CHAOS = set()      # "bedrock": the primary model is knocked out on purpose (Break it on purpose mode)
+FAILOVERS = []     # models that failed this request, in order
+
+
 def call_tool(primary_model, system, content, tool_name, tool_desc, schema, max_tokens=800):
     """Force the model to answer via a single tool. Returns (tool_input_dict, model_id_that_answered)."""
     last = None
     for model_id in _chain(primary_model):
         try:
+            if "bedrock" in CHAOS and model_id == primary_model:
+                raise ModelError("ThrottlingException (injected by Break it on purpose)")
             resp = _brt.converse(
                 modelId=model_id,
                 system=[{"text": system}],
@@ -60,6 +66,7 @@ def call_tool(primary_model, system, content, tool_name, tool_desc, schema, max_
             last = ModelError("no tool output")
         except Exception as e:  # try next backup
             last = e
+            FAILOVERS.append({"model": model_id, "reason": str(e)[:80]})
             print('{"warn":"model_fallback","model":"%s","error":"%s"}' % (model_id, str(e)[:200].replace('"', "'")))
     raise ModelError(str(last)[:300])
 

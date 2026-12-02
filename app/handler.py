@@ -196,7 +196,52 @@ def resolve_input(body):
     return image, label_text, preset
 
 
-def run_pipeline(image, label_text, guess=None, with_audio=True):
+def _emf(out, chaos):
+    """CloudWatch Embedded Metric Format: one log line becomes custom metrics, no extra API calls."""
+    t = out.get("timings_ms", {})
+    rec = out.get("record", {})
+    print(json.dumps({
+        "_aws": {"Timestamp": int(time.time() * 1000), "CloudWatchMetrics": [{
+            "Namespace": "RecallOrNot", "Dimensions": [["Verdict"], []],
+            "Metrics": [{"Name": n, "Unit": u} for n, u in (
+                ("TotalMs", "Milliseconds"), ("ReadMs", "Milliseconds"), ("RecordMs", "Milliseconds"),
+                ("AiAloneMs", "Milliseconds"), ("VoiceMs", "Milliseconds"), ("Games", "Count"),
+                ("Failovers", "Count"), ("CachedRecord", "Count"), ("AiAloneRight", "Count"))]}]},
+        "Verdict": rec.get("verdict", "NONE"),
+        "TotalMs": t.get("total", 0), "ReadMs": t.get("read", 0), "RecordMs": t.get("record", 0),
+        "AiAloneMs": t.get("ai_alone", 0), "VoiceMs": t.get("voice", 0), "Games": 1,
+        "Failovers": len(models.FAILOVERS), "CachedRecord": 1 if rec.get("source") == "cached" else 0,
+        "AiAloneRight": 1 if (out.get("ai_alone") or {}).get("right") else 0,
+        "chaos": sorted(chaos)}))
+
+
+def run_pipeline(image, label_text, guess=None, with_audio=True, chaos=None):
+    chaos = {c for c in (chaos or []) if c in ("bedrock", "cpsc")}
+    models.CHAOS.clear(); models.CHAOS.update(chaos)
+    record.CHAOS.clear(); record.CHAOS.update(chaos)
+    models.FAILOVERS.clear()
+    try:
+        out = _run_pipeline(image, label_text, guess, with_audio)
+    finally:
+        models.CHAOS.clear(); record.CHAOS.clear()
+    out["resilience"] = {
+        "chaos": sorted(chaos),
+        "failovers": list(models.FAILOVERS),
+        "answered_by": {"reader": (out.get("testimony") or {}).get("read_by"),
+                        "cross_exam": (out.get("cross_exam") or {}).get("read_by"),
+                        "ai_alone": (out.get("ai_alone") or {}).get("model")},
+        "record_source": (out.get("record") or {}).get("source"),
+        "summary": ("Everything answered on the first try." if not models.FAILOVERS and (out.get("record") or {}).get("source") == "live"
+                    else "Backups took over: " + ", ".join(
+                        ([f"{len(models.FAILOVERS)} model call(s) moved to the next model in the failover chain"] if models.FAILOVERS else [])
+                        + (["the record answered from the cached CPSC snapshot"] if (out.get("record") or {}).get("source") == "cached" else []))
+                    + ". The round still finished."),
+    }
+    _emf(out, chaos)
+    return out
+
+
+def _run_pipeline(image, label_text, guess=None, with_audio=True):
     t0 = time.time()
     timings = {}
     with ThreadPoolExecutor(max_workers=4) as ex:
@@ -463,7 +508,7 @@ def route(event):
         body = _body(event)
         if path == "/api/play":
             image, label_text, preset = resolve_input(body)
-            res = run_pipeline(image, label_text, body.get("guess"), with_audio=True)
+            res = run_pipeline(image, label_text, body.get("guess"), with_audio=True, chaos=body.get("chaos"))
             if preset:
                 res["preset"] = {"id": preset.get("id"), "title": preset.get("title"), "image_url": preset.get("image_url"),
                                  "label_image": f"/labels/{preset.get('id')}.png" if image else None}

@@ -28,7 +28,12 @@ def normalize(s):
     return re.sub(r"[\s\-_./]+", "", str(s or "").upper())
 
 
+CHAOS = set()  # "cpsc": the live recall API is taken offline on purpose (Break it on purpose mode)
+
+
 def _fetch(params):
+    if "cpsc" in CHAOS:
+        raise TimeoutError("CPSC API offline (injected by Break it on purpose)")
     url = API + "?" + urllib.parse.urlencode(dict(format="json", **params))
     hit = _CACHE.get(url)
     if hit and time.time() - hit[0] < _CACHE_TTL:

@@ -148,6 +148,27 @@ def main():
         except Exception as e:
             if "ResourceConflict" not in str(e):
                 log(f"permission {sid}: {str(e)[:120]}")
+    try:  # observability: one CloudWatch dashboard over the Embedded Metric Format metrics and Lambda health
+        m = lambda name, stat="Average": ["RecallOrNot", name, {"stat": stat}]
+        widgets = [
+            {"type": "metric", "x": 0, "y": 0, "width": 12, "height": 6, "properties": {
+                "title": "Round latency by step (ms)", "region": REGION, "view": "timeSeries", "period": 60,
+                "metrics": [m("TotalMs"), m("ReadMs"), m("RecordMs"), m("AiAloneMs"), m("VoiceMs")]}},
+            {"type": "metric", "x": 12, "y": 0, "width": 12, "height": 6, "properties": {
+                "title": "Games, failovers and cached record answers", "region": REGION, "view": "timeSeries", "period": 60,
+                "metrics": [m("Games", "Sum"), m("Failovers", "Sum"), m("CachedRecord", "Sum"), m("AiAloneRight", "Sum")]}},
+            {"type": "metric", "x": 0, "y": 6, "width": 24, "height": 6, "properties": {
+                "title": "Lambda health", "region": REGION, "view": "timeSeries", "period": 60,
+                "metrics": [["AWS/Lambda", "Invocations", "FunctionName", NAME, {"stat": "Sum"}],
+                            ["AWS/Lambda", "Errors", "FunctionName", NAME, {"stat": "Sum"}],
+                            ["AWS/Lambda", "Throttles", "FunctionName", NAME, {"stat": "Sum"}],
+                            ["AWS/Lambda", "ConcurrentExecutions", "FunctionName", NAME, {"stat": "Maximum"}],
+                            ["AWS/Lambda", "Duration", "FunctionName", NAME, {"stat": "p95"}]]}},
+        ]
+        session.client("cloudwatch").put_dashboard(DashboardName=NAME, DashboardBody=json.dumps({"widgets": widgets}))
+        log("dashboard ready")
+    except Exception as e:
+        log(f"dashboard: {str(e)[:120]}")
     with open(os.path.join(ROOT, "infra", "outputs.json"), "w") as f:
         json.dump({"url": url, "region": REGION, "function": NAME}, f, indent=2)
     log(f"LIVE: {url}")
