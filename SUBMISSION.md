@@ -8,6 +8,10 @@ Title options:
 
 # Recall or Not? Beat the AI at spotting recalled gear. The federal record has the final word.
 
+**Asked from memory, AI got 1 of 12 real recalls right. Recall or Not? got 12 of 12** by letting Claude Sonnet 4.6 on Amazon Bedrock read the label and the live US CPSC recall database decide.
+
+Live app: https://no54rwhiuaavltvi3hhbdmunye0bodit.lambda-url.us-west-2.on.aws/ | Code: https://github.com/usv240/recall-or-not | Video: https://github.com/usv240/recall-or-not/blob/main/docs/demo.mp4
+
 ## What I built and the problem it solves
 
 Recall or Not? is a game show for the things in your pocket. Photograph the label on a power bank, earbuds, a charger or baby gear and answer one question: recalled or not?
